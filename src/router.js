@@ -1,4 +1,4 @@
-import HomePage from "./pages/home.js";
+import HomePage from "./pages/Home.js";
 import LoginPage from "./pages/login.js";
 
 const routes = [
