@@ -106,7 +106,7 @@
 }
 
 /* MOBILE */
-@media (min-width: 768px) {
+@media (max-width: 767px) {
   :root {
     --fontsize-h1: 28px;
     --fontsize-h2: 24px;

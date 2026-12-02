@@ -1,0 +1,65 @@
+@layer base {
+  body {
+    font-family: var(--font-family);
+    font-size: var(--fontsize-body);
+    line-height: var(--lineheight-body);
+    font-weight: var(--font-weight-normal);
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+
+  h1 {
+    font-size: var(--fontsize-h1);
+    line-height: var(--lineheight-h1);
+    font-weight: var(--font-weight-bold);
+  }
+
+  h2 {
+    font-size: var(--fontsize-h2);
+    line-height: var(--lineheight-h2);
+    font-weight: var(--font-weight-bold);
+  }
+
+  h3 {
+    font-size: var(--fontsize-h3);
+    line-height: var(--lineheight-h3);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  h4 {
+    font-size: var(--fontsize-h4);
+    line-height: var(--lineheight-h4);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  p {
+    font-size: var(--fontsize-body);
+    line-height: var(--lineheight-body);
+  }
+
+  small {
+    font-size: var(--fontsize-caption);
+    line-height: var(--lineheight-caption);
+  }
+
+  a {
+    color: var(--color-primary);
+    transition: color 200ms ease-in-out;
+  }
+
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+
+  button {
+    font-size: var(--fontsize-button);
+    line-height: var(--lineheight-button);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: box-shadow 200ms ease-in-out;
+  }
+
+  button:hover {
+    box-shadow: var(--shadow-button);
+  }
+}
