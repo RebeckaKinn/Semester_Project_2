@@ -1,17 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+/*
+// <weight>: Use a value from 100 to 900
+// <uniquifier>: Use a unique and descriptive class name
+
+.inter-<uniquifier> {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+*/
 :root {
   /*PRIMARY COLORS*/
 
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #eff6ff;
+  --color-primary-dark: #1e40af;
+
   /*NEUTRAL COLORS*/
+
+  --color-background: #f9fafb;
+  --color-white: #ffffff;
+  --color-shadow: rgba(0, 0, 0, 0.25);
+
+  --color-secondary-background: #f3f4f6;
+  --color-border: #e5e7eb;
+  --color-light-gray: #9ca3af;
+  --color-medium-gray: #6b7280;
+  --color-dark-gray: #374151;
+  --color-text: #111827;
 
   /*SEMATIC COLORS*/
 
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-error: #dc2626;
+
   /*TYPOGRAPHY*/
+
+  --font-family: "Inter", sans-serif;
+
+  --fontsize-display: 48px;
+  --lineheight-display: 56px;
+
+  --fontsize-h1: 36px;
+  --lineheight-h1: 44px;
+
+  --fontsize-h2: 30px;
+  --lineheight-h2: 38px;
+
+  --fontsize-h3: 24px;
+  --lineheight-h3: 32px;
+
+  --fontsize-h4: 20px;
+  --lineheight-h4: 28px;
+
+  --fontsize-body-large: 18px;
+  --lineheight-body-large: 28px;
+
+  --fontsize-body: 16px;
+  --lineheight-body: 24px;
+
+  --fontsize-body-small: 14px;
+  --lineheight-body-small: 20px;
+
+  --fontsize-caption: 12px;
+  --lineheight-caption: 16px;
+
+  --fontsize-button: 14px;
+  --lineheight-button: 20px;
 
   /*BORDER RADIUS*/
 
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+  --radius-xl: 16px;
+  --radius-full: 999px;
+
   /*SPACING*/
 
-  /*LAYOUT AND GRID SYSTEMS*/
+  --space1-4: 4px;
+  --space2-8: 8px;
+  --space3-12: 12px;
+  --space4-16: 16px;
+  --space5-24: 24px;
+  --space6-32: 32px;
+  --space7-48: 48px;
+  --space8-64: 64px;
+  --space9-96: 96px;
+
+  /*LAYOUT DESKTOP*/
+
+  --max-content-width: 1200px;
+  --spacing: var(--space5-24);
+  --page-margin: var(--space7-48);
+  --grid-columns: 4;
 
   /*SHADOWS AND BORDERS*/
+  --shadow-card: 0px 1px 3px 0px var(--color-shadow);
+  --shadow-hover: 0px 4px 12px 0px var(--color-shadow);
+  --shadow-modal: 0px 10px 30px 0px var(--color-shadow);
+  --shadow-button: 0px 4px 12px 0px var(--color-primary-hover);
 }
+
+/* MOBILE */
+@media (min-width: 768px) {
+  :root {
+    --fontsize-h1: 28px;
+    --fontsize-h2: 24px;
+    --fontsize-h3: 20px;
+    --fontsize-h4: 18px;
+
+    /* Layout – Mobile */
+    --spacing: var(--space4-16);
+    --page-margin: var(--space4-16);
+    --grid-columns: 1;
+  }
+}
+
+/*
+Remember for later:
+.container {
+    max-width: var(--max-content-width);
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+    box-sizing: border-box;
+} 
+
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), 1fr);
+    gap: var(--spacing);
+}
+*/
