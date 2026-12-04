@@ -10,12 +10,10 @@ function Main() {
   const { content } = renderRoute();
 
   app.innerHTML = /*HTML*/ `
-      <section>
         ${Header()}
         <main>
           ${content}
         </main>
-      </section>
     `;
 }
 

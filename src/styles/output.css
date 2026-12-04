@@ -171,6 +171,9 @@
   }
 }
 @layer utilities {
+  .flex {
+    display: flex;
+  }
   .table {
     display: table;
   }
@@ -182,6 +185,21 @@
   }
   .resize {
     resize: both;
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .gap-\(--space1-4\) {
+    gap: var(--space1-4);
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.25 {
+    gap: calc(var(--spacing) * 1.25);
+  }
+  .gap-\[5px\] {
+    gap: 5px;
   }
   .rounded-\(--radius-medium\) {
     border-radius: var(--radius-medium);
@@ -199,23 +217,11 @@
   .px-\(--lineheight-button\) {
     padding-inline: var(--lineheight-button);
   }
-  .px-\(--space1-4\) {
-    padding-inline: var(--space1-4);
-  }
   .px-\(--space2-8\) {
     padding-inline: var(--space2-8);
   }
-  .px-\(--space3-12\) {
-    padding-inline: var(--space3-12);
-  }
-  .py-\(--lineheight-button\) {
-    padding-block: var(--lineheight-button);
-  }
   .py-\(--space1-4\) {
     padding-block: var(--space1-4);
-  }
-  .py-\(--space2-8\) {
-    padding-block: var(--space2-8);
   }
   .py-\(--space3-12\) {
     padding-block: var(--space3-12);
@@ -236,9 +242,6 @@
   }
   .text-\(--color-text\) {
     color: var(--color-text);
-  }
-  .text-\(--color-white\) {
-    color: var(--color-white);
   }
   .text-white {
     color: var(--color-white);
@@ -339,6 +342,7 @@
   --shadow-modal: 0px 10px 30px 0px var(--color-shadow);
   --shadow-button: 0px 4px 12px 0px var(--color-primary-hover);
   --border-neutral: 1px solid var(--color-border);
+  --border-input: 1px solid var(--color-light-gray);
 }
 @media (max-width: 767px) {
   :root {
@@ -352,6 +356,9 @@
   }
 }
 @layer base {
+  *, *:before, *:after {
+    box-sizing: border-box;
+  }
   body {
     font-family: var(--font-family);
     font-size: var(--fontsize-body);
@@ -359,6 +366,23 @@
     font-weight: var(--font-weight-normal);
     background-color: var(--color-background);
     color: var(--color-text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-width: 100%;
+  }
+  main {
+    margin: 0 var(--page-margin);
+    margin-top: var(--page-margin);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  section {
+    max-width: var(--max-content-width);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
   }
   h1 {
     font-size: var(--fontsize-h1);
@@ -418,6 +442,30 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  input[type="text"], input[type="password"], input[type="email"], textarea {
+    color: var(--color-text);
+    font-size: var(--fontsize-body);
+    line-height: var(--lineheight-body);
+    font-weight: var(--font-weight-normal);
+    min-width: 250px;
+    width: 100%;
+    max-height: var(--space7-48);
+    height: 100%;
+    padding: var(--space4-16) var(--space2-8);
+    background-color: var(--color-white);
+    border: var(--border-input);
+    border-radius: var(--radius-medium);
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--color-medium-gray);
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+  input.error, textarea.error {
+    border-color: var(--color-error);
   }
 }
 @layer components {

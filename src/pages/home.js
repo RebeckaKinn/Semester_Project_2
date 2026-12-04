@@ -1,7 +1,10 @@
 export default function HomePage() {
   return /*HTML*/ `
     <section>
-        testing
+      <div>testing</div>
+        <div>testing</div>
+        <div>testing</div>
+        <div>testing</div>
     </section>
   `;
 }

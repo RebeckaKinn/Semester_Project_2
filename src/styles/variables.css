@@ -104,6 +104,7 @@
   --shadow-button: 0px 4px 12px 0px var(--color-primary-hover);
 
   --border-neutral: 1px solid var(--color-border);
+  --border-input: 1px solid var(--color-light-gray);
 }
 
 /* MOBILE */
