@@ -90,6 +90,8 @@
   --space8-64: 64px;
   --space9-96: 96px;
 
+  --fieldset-gap: 20px;
+
   /*LAYOUT DESKTOP*/
 
   --max-content-width: 1200px;

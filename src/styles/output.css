@@ -177,6 +177,18 @@
   .table {
     display: table;
   }
+  .w-full {
+    width: 100%;
+  }
+  .min-w-28 {
+    min-width: calc(var(--spacing) * 28);
+  }
+  .min-w-28\.75 {
+    min-width: calc(var(--spacing) * 28.75);
+  }
+  .min-w-\[115px\] {
+    min-width: 115px;
+  }
   .border-collapse {
     border-collapse: collapse;
   }
@@ -189,17 +201,23 @@
   .flex-col {
     flex-direction: column;
   }
-  .gap-\(--space1-4\) {
-    gap: var(--space1-4);
+  .items-center {
+    align-items: center;
   }
-  .gap-1 {
-    gap: var(--spacing);
+  .gap-\(--space5-24\) {
+    gap: var(--space5-24);
   }
-  .gap-1\.25 {
-    gap: calc(var(--spacing) * 1.25);
+  .gap-\[--space3-12\] {
+    gap: --space3-12;
+  }
+  .gap-\[--space5-24\] {
+    gap: --space5-24;
   }
   .gap-\[5px\] {
     gap: 5px;
+  }
+  .gap-\[var\(--space5-24\)\] {
+    gap: var(--space5-24);
   }
   .rounded-\(--radius-medium\) {
     border-radius: var(--radius-medium);
@@ -333,6 +351,7 @@
   --space7-48: 48px;
   --space8-64: 64px;
   --space9-96: 96px;
+  --fieldset-gap: 20px;
   --max-content-width: 1200px;
   --spacing: var(--space5-24);
   --page-margin: var(--space7-48);
@@ -431,6 +450,7 @@
     border-radius: var(--radius-medium);
     cursor: pointer;
     text-align: center;
+    min-width: 115px;
     color: var(--color-white);
     background-color: var(--color-primary);
     transition: box-shadow 200ms ease-in-out;
@@ -466,6 +486,19 @@
   }
   input.error, textarea.error {
     border-color: var(--color-error);
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--fieldset-gap);
+    width: 100%;
+    padding: var(--space5-24);
+    box-shadow: var(--shadow-card);
+    background-color: var(--color-background);
+    border-radius: var(--radius-large);
+    max-width: 500px;
+    min-width: 304px;
   }
 }
 @layer components {

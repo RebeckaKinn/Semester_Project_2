@@ -1,6 +1,6 @@
 export function renderInputField(label, id, name, type, placeholder) {
   return /*HTML*/ `
-    <div class="flex flex-col gap-[5px]">
+    <div class="w-full flex flex-col gap-(5px)">
       <label for="${id}">${label}</label>
       <input
         type="${type}"

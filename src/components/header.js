@@ -30,7 +30,7 @@ function renderNav() {
     "/";
 
   return /*HTML*/ `
-    <ul>
+    <ul class="flex gap-(--space5-24) items-center">
       <li>${renderHyperLinkNavElement("Browse", "#/", "/", currentPath)}</li>
       <li>${renderNavButton("Sign In", "#/login")}</li>
       <li>${renderNavButton("Register", "#/register")}</li> 

@@ -5,10 +5,14 @@ export default function LoginPage() {
     <section>
         <div>Login</div>
         <div>Form testing</div>
-        <form>
-          ${renderInputField("Username", "username", "username", "text", "Username")}
-          ${renderInputField("Password", "password", "password", "password", "Password")}
-          </form>
+        <form action="/login" method="post">
+       
+            <h2>Sign In</h2>
+            ${renderInputField("Username", "username", "username", "text", "Username")}
+            ${renderInputField("Password", "password", "password", "password", "Password")}
+         
+          <button type="submit">Login</button>
+        </form>
     </section>
   `;
 }
