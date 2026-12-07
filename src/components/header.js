@@ -2,8 +2,8 @@ import MediumLogo from "/logo/Logo_M.svg";
 import SmallLogo from "/logo/Logo_S.svg";
 
 import {
-  navButton,
-  outlineNavButton,
+  navLink,
+  outlineNavLink,
   renderHyperLinkNav,
 } from "../components/buttons.js";
 import { getCurrentLogInCredentials, isAuthenticated } from "../api/auth.js";
@@ -39,8 +39,8 @@ function renderNav() {
   return /*HTML*/ `
     <ul class="flex gap-(--space5-24) items-center">
       <li>${renderHyperLinkNav("Browse", "#/", "/", currentPath)}</li>
-      <li>${navButton("Sign In", "#/login")}</li>
-      <li>${outlineNavButton("Register", "#/register")}</li> 
+      <li>${navLink("Sign In", "#/login")}</li>
+      <li>${outlineNavLink("Register", "#/register")}</li> 
     </ul>
   `;
 }

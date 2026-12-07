@@ -1,4 +1,5 @@
 //Buttons
+import AddIcon from "/icons/Add.svg";
 
 export function renderButton(label, onClick, className = "") {
   return /*HTML*/ `
@@ -9,6 +10,7 @@ export function renderButton(label, onClick, className = "") {
     </button>
   `;
 }
+
 export function altButton(label, onClick) {
   return renderButton(label, onClick, "min-w-0 p-(--space3-12) w-max");
 }
@@ -37,7 +39,7 @@ export function outlineButton(label, onClick) {
   );
 }
 
-//Links as buttons
+//Links
 const linkBaseClasses = `
   inline-flex min-w-[115px] justify-center items-center max-w-fit
   text-(length:--fontsize-button) leading-(--lineheight-button)
@@ -47,7 +49,7 @@ const linkBaseClasses = `
 
 const linkVariants = {
   main: `
-     px-(--lineheight-button) rounded-(--radius-medium)
+    px-(--lineheight-button) rounded-(--radius-medium)
     text-(--color-white) bg-(--color-primary) h-(--space6-32)
   `,
   nav: `
@@ -58,29 +60,34 @@ const linkVariants = {
     py-(--space1-4) px-(--space2-8) rounded-(--radius-small)
     text-(--color-dark-gray) bg-[transparent] [border:var(--border-neutral)] h-(--lineheight-h4)
   `,
+  create: `
+    px-(--lineheight-button) rounded-(--radius-medium)
+    text-(--color-white) bg-(--color-success) h-(--space6-32)
+  `,
 };
 
-export function renderLinkButton(
-  label,
-  href,
-  { variant = "main", className = "" } = {},
-) {
+export function renderLink(label, href, variant = "main") {
   return /*HTML*/ `
-    <a href="${href}" class="${linkBaseClasses} ${linkVariants[variant]} ${className}">
+    <a href="${href}" class="${linkBaseClasses} ${linkVariants[variant]}">
       ${label}
     </a>
   `;
 }
 
-export function navButton(label, href, className = "") {
-  return renderLinkButton(label, href, { variant: "nav", className });
+export function createLink(label, href) {
+  const content = /*HTML*/ `
+    <img src="${AddIcon}" alt="" class="w-(--space4-16) h-(--space4-16) mr-(--space2-8)">
+    ${label}
+  `;
+  return renderLink(content, href, "create");
 }
 
-export function outlineNavButton(label, href, className = "") {
-  return renderLinkButton(label, href, {
-    variant: "outlineNav",
-    className,
-  });
+export function navLink(label, href) {
+  return renderLink(label, href, "nav");
+}
+
+export function outlineNavLink(label, href) {
+  return renderLink(label, href, "outlineNav");
 }
 
 //Nav links
