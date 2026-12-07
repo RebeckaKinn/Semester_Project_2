@@ -81,6 +81,9 @@
   }
 
   button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
     font-size: var(--fontsize-button);
     line-height: var(--lineheight-button);
     font-weight: var(--font-weight-semibold);
@@ -89,7 +92,7 @@
     cursor: pointer;
     text-align: center;
     min-width: 115px;
-
+    max-height: var(--space6-32);
     color: var(--color-white);
     background-color: var(--color-primary);
     transition: box-shadow 200ms ease-in-out;

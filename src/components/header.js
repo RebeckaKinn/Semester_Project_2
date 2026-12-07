@@ -1,7 +1,11 @@
 import MediumLogo from "/logo/Logo_M.svg";
 import SmallLogo from "/logo/Logo_S.svg";
 
-import { renderNavButton } from "../components/buttons.js";
+import {
+  navButton,
+  outlineNavButton,
+  renderHyperLinkNav,
+} from "../components/buttons.js";
 import { getCurrentLogInCredentials, isAuthenticated } from "../api/auth.js";
 
 export default function Header() {
@@ -31,19 +35,9 @@ function renderNav() {
 
   return /*HTML*/ `
     <ul class="flex gap-(--space5-24) items-center">
-      <li>${renderHyperLinkNavElement("Browse", "#/", "/", currentPath)}</li>
-      <li>${renderNavButton("Sign In", "#/login")}</li>
-      <li>${renderNavButton("Register", "#/register")}</li> 
+      <li>${renderHyperLinkNav("Browse", "#/", "/", currentPath)}</li>
+      <li>${navButton("Sign In", "#/login")}</li>
+      <li>${outlineNavButton("Register", "#/register")}</li> 
     </ul>
-  `;
-}
-
-function renderHyperLinkNavElement(label, href, path, currentPath) {
-  return /*HTML*/ `
-      <a href="${href}" 
-        aria-current="${path === currentPath ? "page" : "false"}"
-        class="text-(--color-text) aria-[current=page]:text-(--color-primary)">
-        ${label}
-      </a>
   `;
 }

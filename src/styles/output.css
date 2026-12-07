@@ -9,6 +9,7 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-amber-600: oklch(66.6% 0.179 58.318);
     --color-white: #fff;
     --spacing: 0.25rem;
     --font-weight-normal: 400;
@@ -174,17 +175,23 @@
   .flex {
     display: flex;
   }
+  .inline-flex {
+    display: inline-flex;
+  }
   .table {
     display: table;
   }
   .w-full {
     width: 100%;
   }
-  .min-w-28 {
-    min-width: calc(var(--spacing) * 28);
+  .w-max {
+    width: max-content;
   }
-  .min-w-28\.75 {
-    min-width: calc(var(--spacing) * 28.75);
+  .w-min {
+    width: min-content;
+  }
+  .min-w-0 {
+    min-width: 0px;
   }
   .min-w-\[115px\] {
     min-width: 115px;
@@ -204,19 +211,10 @@
   .items-center {
     align-items: center;
   }
+  .justify-center {
+    justify-content: center;
+  }
   .gap-\(--space5-24\) {
-    gap: var(--space5-24);
-  }
-  .gap-\[--space3-12\] {
-    gap: --space3-12;
-  }
-  .gap-\[--space5-24\] {
-    gap: --space5-24;
-  }
-  .gap-\[5px\] {
-    gap: 5px;
-  }
-  .gap-\[var\(--space5-24\)\] {
     gap: var(--space5-24);
   }
   .rounded-\(--radius-medium\) {
@@ -229,8 +227,32 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
+  .border-\(--border-neutral\) {
+    border-color: var(--border-neutral);
+  }
+  .border-\[blue\] {
+    border-color: blue;
+  }
+  .border-amber-600 {
+    border-color: var(--color-amber-600);
+  }
+  .bg-\(--color-error\) {
+    background-color: var(--color-error);
+  }
   .bg-\(--color-primary\) {
     background-color: var(--color-primary);
+  }
+  .bg-\(--color-secondary-background\) {
+    background-color: var(--color-secondary-background);
+  }
+  .bg-\(--color-success\) {
+    background-color: var(--color-success);
+  }
+  .bg-\[transparent\] {
+    background-color: transparent;
+  }
+  .p-\(--space3-12\) {
+    padding: var(--space3-12);
   }
   .px-\(--lineheight-button\) {
     padding-inline: var(--lineheight-button);
@@ -258,8 +280,14 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
+  .text-\(--color-dark-gray\) {
+    color: var(--color-dark-gray);
+  }
   .text-\(--color-text\) {
     color: var(--color-text);
+  }
+  .text-\(--color-white\) {
+    color: var(--color-white);
   }
   .text-white {
     color: var(--color-white);
@@ -288,6 +316,9 @@
   .ease-in-out {
     --tw-ease: var(--ease-in-out);
     transition-timing-function: var(--ease-in-out);
+  }
+  .\[border\:var\(--border-neutral\)\] {
+    border: var(--border-neutral);
   }
   @media (hover: hover) {
     .hover\:shadow-\(--shadow-button\):hover {
@@ -443,6 +474,9 @@
     color: var(--color-primary-hover);
   }
   button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
     font-size: var(--fontsize-button);
     line-height: var(--lineheight-button);
     font-weight: var(--font-weight-semibold);
@@ -451,6 +485,7 @@
     cursor: pointer;
     text-align: center;
     min-width: 115px;
+    max-height: var(--space6-32);
     color: var(--color-white);
     background-color: var(--color-primary);
     transition: box-shadow 200ms ease-in-out;
