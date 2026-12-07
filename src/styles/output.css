@@ -307,6 +307,9 @@
   .text-\(length\:--fontsize-button\) {
     font-size: var(--fontsize-button);
   }
+  .text-\(length\:--fontsize-caption\) {
+    font-size: var(--fontsize-caption);
+  }
   .leading-\(--lineheight-button\) {
     --tw-leading: var(--lineheight-button);
     line-height: var(--lineheight-button);
@@ -318,11 +321,20 @@
   .text-\(--color-dark-gray\) {
     color: var(--color-dark-gray);
   }
+  .text-\(--color-error\) {
+    color: var(--color-error);
+  }
+  .text-\(--color-success\) {
+    color: var(--color-success);
+  }
   .text-\(--color-text\) {
     color: var(--color-text);
   }
   .text-\(--color-white\) {
     color: var(--color-white);
+  }
+  .text-\(--fontsize-caption\) {
+    color: var(--fontsize-caption);
   }
   .underline {
     text-decoration-line: underline;
