@@ -1,4 +1,26 @@
 @layer components {
+  .feedback-message-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space2-8);
+    padding: var(--space3-12) var(--space4-16);
+    border-radius: var(--radius-medium);
+    background-color: var(--color-white);
+    min-width: 150px;
+    max-width: 352px;
+    h3 {
+      font-size: var(--fontsize-button);
+      line-height: var(--lineheight-button);
+      font-weight: var(--font-weight-semibold);
+    }
+    p {
+      font-size: var(--fontsize-caption);
+      line-height: var(--lineheight-caption);
+      font-weight: var(--font-weight-normal);
+    }
+  }
   .header {
     display: flex;
     align-items: center;

@@ -39,7 +39,7 @@ export function outlineButton(label, onClick) {
 
 //Links as buttons
 const linkBaseClasses = `
-  inline-flex min-w-[115px] justify-center
+  inline-flex min-w-[115px] justify-center items-center max-w-fit
   text-(length:--fontsize-button) leading-(--lineheight-button)
   font-semibold cursor-pointer text-center
   transition-shadow duration-200 ease-in-out hover:shadow-(--shadow-button)
@@ -47,16 +47,16 @@ const linkBaseClasses = `
 
 const linkVariants = {
   main: `
-    py-(--space3-12) px-(--lineheight-button) rounded-(--radius-medium)
-    text-(--color-white) bg-(--color-primary)
+     px-(--lineheight-button) rounded-(--radius-medium)
+    text-(--color-white) bg-(--color-primary) h-(--space6-32)
   `,
   nav: `
     py-(--space1-4) px-(--space2-8) rounded-(--radius-small)
-    text-(--color-white) bg-(--color-primary)
+    text-(--color-white) bg-(--color-primary) h-(--lineheight-h4)
   `,
   outlineNav: `
     py-(--space1-4) px-(--space2-8) rounded-(--radius-small)
-    text-(--color-dark-gray) bg-[transparent] [border:var(--border-neutral)]
+    text-(--color-dark-gray) bg-[transparent] [border:var(--border-neutral)] h-(--lineheight-h4)
   `,
 };
 

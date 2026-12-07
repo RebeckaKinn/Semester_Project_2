@@ -87,12 +87,14 @@
     font-size: var(--fontsize-button);
     line-height: var(--lineheight-button);
     font-weight: var(--font-weight-semibold);
-    padding: var(--lineheight-button) var(--space3-12);
+    padding: 0 var(--lineheight-button);
     border-radius: var(--radius-medium);
     cursor: pointer;
     text-align: center;
     min-width: 115px;
-    max-height: var(--space6-32);
+    max-width: fit-content;
+    height: var(--space6-32);
+
     color: var(--color-white);
     background-color: var(--color-primary);
     transition: box-shadow 200ms ease-in-out;
