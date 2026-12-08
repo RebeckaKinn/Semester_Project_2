@@ -20,3 +20,12 @@ export function renderUserIcon(avatar = {}) {
     <img class="min-w-[32px] min-h-[32px] rounded-(--radius-full) shadow-(--shadow-card)" src="${url}" alt="${alt}">
   `;
 }
+
+export function renderUserBanner(banner = {}) {
+  const url = banner.url || DefaultImage;
+  const alt = banner.alt || "";
+
+  return /*HTML*/ `
+    <img class="" src="${url}" alt="${alt}">
+  `;
+}

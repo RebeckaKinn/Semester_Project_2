@@ -1,4 +1,4 @@
-import { renderUserIcon } from "/information.js";
+import { renderUserIcon, renderUserBanner } from "/information.js";
 
 function renderProfileIcon() {
   return /*HTML*/ `
