@@ -183,6 +183,9 @@
   .table {
     display: table;
   }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
   .h-\(--lineheight-h4\) {
     height: var(--lineheight-h4);
   }
@@ -195,11 +198,23 @@
   .h-\[28px\] {
     height: 28px;
   }
+  .h-\[32px\] {
+    height: 32px;
+  }
+  .h-\[96px\] {
+    height: 96px;
+  }
   .h-auto {
     height: auto;
   }
+  .h-full {
+    height: 100%;
+  }
   .max-h-\(--space6-32\) {
     max-height: var(--space6-32);
+  }
+  .max-h-\[96px\] {
+    max-height: 96px;
   }
   .min-h-\[32px\] {
     min-height: 32px;

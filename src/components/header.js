@@ -60,7 +60,7 @@ function renderNav() {
       max-[767px]:px-(--space4-16) max-[767px]:py-(--space5-24)">
       <li class="max-[767px]:w-full">${renderHyperLinkNav("Browse", "#/", "/", currentPath)}</li>
      
-      ${renderUserNavElements(currentPath)}
+      ${renderDefaultNavElements()}
     </ul>
   `;
 }
@@ -74,15 +74,18 @@ function renderUserNavElements(currentPath) {
   return /*HTML*/ `
     <li class="max-[767px]:w-full">${renderHyperLinkNav("Create Listing", "#/createListing", "/createListing", currentPath)}</li>
     <li>
+      <a href="#/profile" class="flex gap-(--space5-24)">
       ${renderUserCredits(1000)}
       ${renderUserHeaderIcon()}
+      </a>
+      
     </li>
     `;
 }
 
 function renderUserHeaderIcon() {
   return /*HTML*/ `
-    <div>
+    <div class="h-[32px] aspect-square">
       ${renderUserIcon()}
     </div>
   `;
