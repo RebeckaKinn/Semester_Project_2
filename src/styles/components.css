@@ -21,21 +21,8 @@
       font-weight: var(--font-weight-normal);
     }
   }
-  .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space4-16) var(--space7-48);
-    background-color: var(--color-white);
-    border-bottom: var(--border-neutral);
-    max-height: 72px;
-  }
 
   /* MOBILE */
-  @media (max-width: 767px) {
-    .header {
-      padding: var(--space3-12) var(--space2-8);
-      max-height: 52px;
-    }
+  @media (max-width: 766px) {
   }
 }

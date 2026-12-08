@@ -95,7 +95,12 @@ export function renderHyperLinkNav(label, href, path, currentPath) {
   return /*HTML*/ `
       <a href="${href}" 
         aria-current="${path === currentPath ? "page" : "false"}"
-        class="text-(--color-text) aria-[current=page]:text-(--color-primary)">
+        class="flex items-center text-(--color-text) h-[28px] 
+        aria-[current=page]:text-(--color-primary)  
+        max-[767px]:aria-[current=page]:border-b-(--color-primary) 
+        max-[767px]:border-b-(--color-border)
+        max-[767px]:border-b-[1px] 
+        max-[767px]:min-w-full">
         ${label}
       </a>
   `;
