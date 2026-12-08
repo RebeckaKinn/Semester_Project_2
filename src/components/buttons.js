@@ -41,7 +41,7 @@ export function outlineButton(label, onClick) {
 
 //Links
 const linkBaseClasses = `
-  inline-flex min-w-[115px] justify-center items-center max-w-fit
+  inline-flex min-w-[115px] justify-center items-center 
   text-(length:--fontsize-button) leading-(--lineheight-button)
   font-semibold cursor-pointer text-center
   transition-shadow duration-200 ease-in-out hover:shadow-(--shadow-button)

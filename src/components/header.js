@@ -8,6 +8,7 @@ import {
   renderHyperLinkNav,
 } from "../components/buttons.js";
 import { getCurrentLogInCredentials, isAuthenticated } from "../api/auth.js";
+import { renderUserCredits, renderUserIcon } from "./profile/information.js";
 
 export default function Header() {
   return /*HTML*/ `
@@ -16,7 +17,7 @@ export default function Header() {
       role="banner"
       aria-label="Main header">
       <div>${renderLogo()}</div>
-      <div class="hidden max-[767px]:block">${renderBurgerMenu()}</div>
+      ${renderBurgerMenu()}
       <nav
         id="main-navigation"   
         aria-label="Main navigation">${renderNav()}</nav>
@@ -35,7 +36,13 @@ function renderLogo() {
 
 function renderBurgerMenu() {
   return /*HTML*/ `
-    <button id="burger-menu" aria-label="Open menu">
+    <button 
+      id="burger-menu"
+      class="burger-button"
+      type="button"
+      aria-label="Open menu"
+      aria-controls="main-navigation"
+      aria-expanded="false">
       <img src="${BurgerMenuIcon}" alt="" class="max-w-(--space6-32) max-h-(--space6-32)">
     </button>
   `;
@@ -48,14 +55,35 @@ function renderNav() {
 
   return /*HTML*/ `
     <ul class="flex gap-(--space5-24) items-center 
-      max-[767px]:flex-col max-[767px]:max-w-[400px] max-[767px]:min-w-[200px] 
+      max-[767px]:flex-col max-[767px]:max-w-[400px] max-[767px]:min-w-[150px] 
       max-[767px]:w-full max-[767px]:items-start 
       max-[767px]:px-(--space4-16) max-[767px]:py-(--space5-24)">
       <li class="max-[767px]:w-full">${renderHyperLinkNav("Browse", "#/", "/", currentPath)}</li>
-      <li class="max-[767px]:w-full">${navLink("Sign In", "#/login")}</li>
-      <li class="max-[767px]:w-full">${outlineNavLink("Register", "#/register")}</li> 
+     
+      ${renderUserNavElements(currentPath)}
     </ul>
   `;
 }
+function renderDefaultNavElements() {
+  return /*HTML*/ `
+    <li class="max-[767px]:w-full">${navLink("Sign In", "#/login")}</li>
+    <li class="max-[767px]:w-full">${outlineNavLink("Register", "#/register")}</li> 
+  `;
+}
+function renderUserNavElements(currentPath) {
+  return /*HTML*/ `
+    <li class="max-[767px]:w-full">${renderHyperLinkNav("Create Listing", "#/createListing", "/createListing", currentPath)}</li>
+    <li>
+      ${renderUserCredits(1000)}
+      ${renderUserHeaderIcon()}
+    </li>
+    `;
+}
 
-function renderUserNav() {}
+function renderUserHeaderIcon() {
+  return /*HTML*/ `
+    <div>
+      ${renderUserIcon()}
+    </div>
+  `;
+}

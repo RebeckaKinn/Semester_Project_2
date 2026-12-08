@@ -1,9 +1,7 @@
 import "./styles/output.css";
 import { renderRoute, startRouter } from "./router.js";
 import Header from "./components/header.js";
-
-//Testing API
-import { getListings } from "../tests/apiTest.js";
+import { burgerMenuListener } from "./handlers/navListener.js";
 
 function Main() {
   const app = document.querySelector("#app");
@@ -18,4 +16,4 @@ function Main() {
 }
 
 startRouter(Main);
-getListings();
+burgerMenuListener();

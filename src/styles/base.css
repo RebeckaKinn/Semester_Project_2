@@ -174,15 +174,8 @@
   /* MOBILE */
   @media (max-width: 766px) {
     header {
-      padding: var(--space3-12) var(--space2-8);
+      padding: var(--space2-8) var(--space3-12);
       max-height: 52px;
-    }
-    header nav {
-      position: fixed;
-      top: 52px;
-      right: 0;
-      box-shadow: var(--shadow-modal);
-      background-color: var(--color-white);
     }
   }
 }
