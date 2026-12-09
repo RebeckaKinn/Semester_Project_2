@@ -1,9 +1,10 @@
 //Buttons
 import AddIcon from "/icons/Add.svg";
 
-export function renderButton(label, onClick, className = "") {
+export function renderButton(label, onClick, className = "", id = "") {
   return /*HTML*/ `
     <button
+      id="${id}"
       class="${className}"
       onclick="${onClick}">
       ${label}
@@ -11,31 +12,33 @@ export function renderButton(label, onClick, className = "") {
   `;
 }
 
-export function altButton(label, onClick) {
-  return renderButton(label, onClick, "min-w-0 p-(--space3-12) w-max");
+export function altButton(label, onClick, id = "") {
+  return renderButton(label, onClick, "min-w-0 p-(--space3-12) w-max", id);
 }
 
-export function secondaryButton(label, onClick) {
+export function secondaryButton(label, onClick, id = "") {
   return renderButton(
     label,
     onClick,
     "bg-(--color-secondary-background) text-(--color-text)",
+    id,
   );
 }
 
-export function destructiveButton(label, onClick) {
-  return renderButton(label, onClick, "bg-(--color-error)");
+export function destructiveButton(label, onClick, id = "") {
+  return renderButton(label, onClick, "bg-(--color-error)", id);
 }
 
-export function createButton(label, onClick) {
-  return renderButton(label, onClick, "bg-(--color-success)");
+export function createButton(label, onClick, id = "") {
+  return renderButton(label, onClick, "bg-(--color-success)", id);
 }
 
-export function outlineButton(label, onClick) {
+export function outlineButton(label, onClick, id = "") {
   return renderButton(
     label,
     onClick,
     "bg-[transparent] [border:var(--border-neutral)] text-(--color-dark-gray)",
+    id,
   );
 }
 

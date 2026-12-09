@@ -8,18 +8,28 @@ import { apiRequest } from "./client.js";
 
 export async function getAllListings(page = 1, limit = 10) {
   const params = new URLSearchParams({
-    _tag: "true",
-    _active: "true",
+    _seller: "false",
+    _bids: "true",
+    limit: String(limit),
+    page: String(page),
   });
-  return await apiRequest(
-    `/auction/listings?${params}?limit=${limit}&page=${page}`,
-  );
+  return await apiRequest(`/auction/listings?${params}`);
+}
+
+export async function getAllActiveListings(page = 1, limit = 10) {
+  const params = new URLSearchParams({
+    _active: "true",
+    _bids: "true",
+    limit: String(limit),
+    page: String(page),
+  });
+  return await apiRequest(`/auction/listings?${params}`);
 }
 
 export async function getListinsgById(id) {
   const params = new URLSearchParams({
-    _tag: "true",
-    _active: "true",
+    _seller: "true",
+    _bids: "true",
   });
   return await apiRequest(`/auction/listings/${id}?${params}`);
 }
@@ -54,8 +64,10 @@ export async function bidOnListings(id, amount) {
 export async function searcListings(query, page = 1, limit = 10) {
   const params = new URLSearchParams({
     q: query,
-    limit,
-    page,
+    _seller: "false",
+    _bids: "true",
+    limit: String(limit),
+    page: String(page),
   });
 
   return await apiRequest(`/auction/listings/search?${params}`);
