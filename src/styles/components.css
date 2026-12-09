@@ -25,6 +25,17 @@
   .burger-button {
     display: none;
   }
+
+  .listing-container {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    grid-template-rows: auto;
+    justify-items: center;
+    row-gap: var(--space6-32);
+    column-gap: var(--space7-48);
+  }
+
   /* MOBILE */
   @media (max-width: 766px) {
     .burger-button {
@@ -62,6 +73,10 @@
 
     #main-navigation[data-open="true"] {
       display: block;
+    }
+
+    .listing-container {
+      grid-template-columns: auto;
     }
   }
 }

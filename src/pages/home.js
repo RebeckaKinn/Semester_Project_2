@@ -6,7 +6,7 @@ export default function HomePage() {
       <div>testing</div>
       <section>
         <h2>Listings</h2>
-        <div class="self-center" id="listing-home-display"></div>
+        <div class="self-center listing-container" id="listing-home-display"></div>
         <div class="self-center">${secondaryButton("Load More Listings", "", "load-more-button")}</div>
       </section>
     </section>

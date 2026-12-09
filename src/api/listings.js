@@ -8,7 +8,7 @@ import { apiRequest } from "./client.js";
 
 export async function getAllListings(page = 1, limit = 10) {
   const params = new URLSearchParams({
-    _seller: "false",
+    _seller: "true",
     _bids: "true",
     limit: String(limit),
     page: String(page),
