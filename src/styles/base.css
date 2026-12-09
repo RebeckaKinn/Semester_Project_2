@@ -114,12 +114,13 @@
   input[type="text"],
   input[type="password"],
   input[type="email"],
+  input[type="number"],
   textarea {
     color: var(--color-text);
     font-size: var(--fontsize-body);
     line-height: var(--lineheight-body);
     font-weight: var(--font-weight-normal);
-    min-width: 250px;
+    min-width: 200px;
     width: 100%;
     max-height: var(--space7-48);
     height: 100%;
@@ -175,9 +176,20 @@
   article {
     max-width: 300px;
     width: 100%;
+    min-height: min-content;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    border-radius: var(--radius-large);
+    overflow: hidden;
+  }
+
+  article .article-content {
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: var(--space4-16);
+    padding: var(--space4-16);
   }
   /* MOBILE */
   @media (max-width: 766px) {

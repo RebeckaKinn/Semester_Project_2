@@ -1,6 +1,7 @@
 import DefaultImage from "../../assets/default/default_img.jpg";
-import { renderButton } from "../../components/buttons.js";
+import { renderLink } from "../../components/buttons.js";
 import { formatDate } from "../../utils/formatDate.js";
+import { renderBiddingForm } from "../../components/bidding/biddingForm.js";
 
 export default function ListingCard(listing = {}) {
   const { id, title, description, tags, media, created, endsAt, seller, bids } =
@@ -9,29 +10,33 @@ export default function ListingCard(listing = {}) {
   return /*HTML*/ `
     <article data-listing-id="${id}">
       ${displayItemCardImage(media[0])}
-      <h4>${title}</h4>
-      <div>
+      <div class="article-content">
+        <h4 class="line-clamp-1">${title}</h4>
         <div>
-          <small>By</small>
-          <a href="">${seller.name}</a>
+          <div>
+            <small>By</small>
+            <a href="" class="font-normal text-(length:--fontsize-caption) leading-(--lineheight-caption)">${seller.name}</a>
+          </div>
+          <div class="text-(--color-medium-gray)">
+            <small>Posted</small>
+            <small>${formatDate(created)}</small>
+          </div>
         </div>
-        <div class="text-(--color-medium-gray)">
-          <small>Posted</small>
-          <small>${formatDate(created)}</small>
+        <p class="line-clamp-3 min-h-[72px]">${description}</p>
+        <div class="line-clamp-1 flex gap-(--radius-small) min-h-[24px]">${generateTags(tags)}</div>
+        <div class="flex justify-between">
+          <small>Current Bid</small>
+          <p class="font-bold">
+            ${currentBid ? `${currentBid.amount} credits` : "No bids yet"}</p>
         </div>
+        <div class="flex justify-between">
+            <small>Deadline</small>
+            <small>${formatDate(endsAt)}</small>
+          </div>
+        ${activityLabel(endsAt)}
+        ${renderBiddingForm()}
+        ${renderLink("View Details", `#/auctions/listings/${id}`)}
       </div>
-      <p>${description}</p>
-      <div class="flex gap-(--radius-small) flex-wrap">${generateTags(tags)}</div>
-      <div class="flex justify-between">
-        <small>Current Bid</small>
-        <p class="font-bold">
-          ${currentBid ? `${currentBid.amount} credits` : "No bids yet"}</p>
-      </div>
-      <div class="flex justify-between">
-          <small>Deadline</small>
-          <small>${formatDate(endsAt)}</small>
-        </div>
-      ${activityLabel(endsAt)}
     </article>
     `;
 }
@@ -39,7 +44,7 @@ export default function ListingCard(listing = {}) {
 function displayItemCardImage(media = {}) {
   const { url, alt = "" } = media;
   return /*HTML*/ `
-    <div class="w-full max-h-[200px]">
+    <div class="w-full h-[200px]">
       <img 
         src=${url || DefaultImage} 
         alt="${alt}"
@@ -49,10 +54,12 @@ function displayItemCardImage(media = {}) {
 }
 
 function generateTags(tags = []) {
+  if (tags.length === 0)
+    return /*HTML*/ `<small class="text-(--color-medium-gray) italic">No tags added</small>`;
   return tags
     .map(
       (tag) => /*HTML*/ `
-    <div class="inline-flex justify-center items-center  bg-(--color-light-gray) rounded-(--radius-xl) py-(--space1-4) px-(--space2-8) w-fit">
+    <div class="inline-flex justify-center items-center bg-(--color-light-gray) rounded-(--radius-xl) py-(--space1-4) px-(--space2-8) w-fit">
       <small class="text-(--color-background)">${tag}</small>
     </div>
     `,
@@ -76,15 +83,15 @@ function activityLabel(endTime) {
   const variants = {
     active: {
       text: "Active",
-      className: "",
+      color: "--color-success",
     },
     endingSoon: {
       text: "Ending Soon",
-      className: "",
+      color: "--color-warning",
     },
     ended: {
       text: "Ended",
-      className: "",
+      color: "--color-error",
     },
   };
 
@@ -101,7 +108,7 @@ function activityLabel(endTime) {
     activity = variants.active;
   }
   return /*HTML*/ `
-    <div class=" ${activity.className}">
+    <div class="inline-flex justify-center items-center bg-(--color-secondary-background) rounded-(--radius-small) py-(--space1-4) px-(--space2-8) w-fit border border-solid border-(${activity.color}) text-(${activity.color}) ">
       <small>${activity.text}</small>
     </div>
   `;

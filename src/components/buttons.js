@@ -13,7 +13,12 @@ export function renderButton(label, onClick, className = "", id = "") {
 }
 
 export function altButton(label, onClick, id = "") {
-  return renderButton(label, onClick, "min-w-0 p-(--space3-12) w-max", id);
+  return renderButton(
+    label,
+    onClick,
+    "min-w-[46px] p-(--space3-12) w-max h-full",
+    id,
+  );
 }
 
 export function secondaryButton(label, onClick, id = "") {
