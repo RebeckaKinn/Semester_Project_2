@@ -28,7 +28,7 @@ export async function getAllActiveListings(page = 1, limit = 10) {
   return await apiRequest(`/auction/listings?${params}`);
 }
 
-export async function getListinsgById(id) {
+export async function getListingById(id) {
   const params = new URLSearchParams({
     _seller: "true",
     _bids: "true",

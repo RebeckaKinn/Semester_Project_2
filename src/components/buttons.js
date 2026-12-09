@@ -1,5 +1,6 @@
 //Buttons
 import AddIcon from "/icons/Add.svg";
+import BackArrow from "/icons/Back_arrow.svg";
 
 export function renderButton(label, onClick, className = "", id = "") {
   return /*HTML*/ `
@@ -80,6 +81,14 @@ export function renderLink(label, href, variant = "main") {
       ${label}
     </a>
   `;
+}
+
+export function renderBackButtonLink(label, href) {
+  const content = /*HTML*/ `
+    <img src="${BackArrow}" alt="" class="brightness-0 invert w-min h-min mr-(--space2-8)">
+    ${label}
+  `;
+  return renderLink(content, href);
 }
 
 export function createLink(label, href) {

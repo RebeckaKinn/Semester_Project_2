@@ -1,9 +1,15 @@
 import HomePage from "./pages/home.js";
 import LoginPage from "./pages/login.js";
+import ListingPage from "./pages/listing.js";
 
 const routes = [
   { pattern: /^\/$/, render: HomePage, public: true },
   { pattern: /^\/login$/, render: LoginPage, public: true },
+  {
+    pattern: /^\/auctions\/listings\/([^/]+)$/,
+    render: ListingPage,
+    public: true,
+  },
 ];
 
 function getPath() {
@@ -14,14 +20,14 @@ function getPath() {
   return normalizedPath.replace(/\/+$/, "") || "/";
 }
 
-export function renderRoute() {
+export async function renderRoute() {
   const path = getPath();
   const route = routes.find(({ pattern }) => pattern.test(path));
 
   if (route) {
     const match = path.match(route.pattern);
     return {
-      content: route.render(match),
+      content: await route.render(match),
     };
   }
 

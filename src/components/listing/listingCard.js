@@ -2,6 +2,9 @@ import DefaultImage from "../../assets/default/default_img.jpg";
 import { renderLink } from "../../components/buttons.js";
 import { formatDate } from "../../utils/formatDate.js";
 import { renderBiddingForm } from "../../components/bidding/biddingForm.js";
+/*
+remove renderBiddingForm if you are not logged in!
+*/
 
 export default function ListingCard(listing = {}) {
   const { id, title, description, tags, media, created, endsAt, seller, bids } =
@@ -35,7 +38,7 @@ export default function ListingCard(listing = {}) {
           </div>
         ${activityLabel(endsAt)}
         ${renderBiddingForm()}
-        ${renderLink("View Details", `#/auctions/listings/${id}`)}
+        ${renderLink("View Details", `#/auctions/listings/${encodeURIComponent(id)}`)}
       </div>
     </article>
     `;
@@ -113,61 +116,3 @@ function activityLabel(endTime) {
     </div>
   `;
 }
-
-/*
-{
-  "data": {
-    "id": "string",
-    "title": "string",
-    "description": "string",
-    "tags": ["string"],
-    "media": [
-      {
-        "url": "https://url.com/image.jpg",
-        "alt": "string"
-      }
-    ],
-    "created": "2020-01-01T00:00:00.000Z",
-    "updated": "2020-01-01T00:00:00.000Z",
-    "endsAt": "2020-01-01T00:00:00.000Z",
-    "seller": {
-      "name": "string",
-      "email": "user@example.com",
-      "bio": "string",
-      "avatar": {
-        "url": "https://url.com/image.jpg",
-        "alt": "string"
-      },
-      "banner": {
-        "url": "https://url.com/image.jpg",
-        "alt": "string"
-      },
-      "wins": ["string"]
-    },
-    "bids": [
-      {
-        "id": "string",
-        "amount": 0,
-        "bidder": {
-          "name": "string",
-          "email": "user@example.com",
-          "bio": "string",
-          "avatar": {
-            "url": "https://url.com/image.jpg",
-            "alt": "string"
-          },
-          "banner": {
-            "url": "https://url.com/image.jpg",
-            "alt": "string"
-          }
-        },
-        "created": "2020-01-01T00:00:00.000Z"
-      }
-    ],
-    "_count": {
-      "bids": 0
-    }
-  },
-  "meta": {}
-}
-*/
