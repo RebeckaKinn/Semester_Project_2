@@ -174,7 +174,7 @@
   }
 
   article {
-    max-width: 300px;
+    /* max-width: 300px; */
     width: 100%;
     min-height: min-content;
     display: flex;
@@ -196,6 +196,9 @@
     header {
       padding: var(--space2-8) var(--space3-12);
       max-height: 52px;
+    }
+    article {
+      max-width: 400px;
     }
   }
 }
