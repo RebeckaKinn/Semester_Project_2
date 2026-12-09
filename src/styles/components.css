@@ -29,13 +29,39 @@
   .listing-container {
     width: 100%;
     display: grid;
-    /* grid-template-columns: repeat(3, auto); */
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 
     grid-template-rows: auto;
     justify-items: center;
     row-gap: var(--space6-32);
     column-gap: var(--space7-48);
+  }
+
+  .loading-card > div {
+    background-color: #2564eb37;
+    max-width: 400px;
+    width: 100%;
+    min-height: 600px;
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+  }
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--color-primary-light) 20%,
+      transparent 50%,
+      var(--color-primary-light) 70%
+    );
+    background-size: 400%;
+    animation: shimmer 1.5s infinite linear;
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: 100% 100%;
+    }
+    100% {
+      background-position: 0 0;
+    }
   }
 
   @media (max-width: 1200px) {
