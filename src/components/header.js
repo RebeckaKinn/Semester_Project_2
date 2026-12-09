@@ -27,10 +27,12 @@ export default function Header() {
 
 function renderLogo() {
   return /*HTML*/ `
+  <a href="#/">
     <picture>
       <source media="(max-width: 766px)" srcset="${SmallLogo}">
       <img src="${MediumLogo}" alt="Bidly" class="h-auto">
-    </picture>
+      </picture>
+      </a>
   `;
 }
 

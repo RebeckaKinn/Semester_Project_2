@@ -12,6 +12,8 @@ export async function getAllListings(page = 1, limit = 10) {
     _bids: "true",
     limit: String(limit),
     page: String(page),
+    sort: "created",
+    sortOrder: "desc",
   });
   return await apiRequest(`/auction/listings?${params}`);
 }

@@ -31,6 +31,7 @@ export default function ListingCard(listing = {}) {
           <small>Deadline</small>
           <small>${formatDate(endsAt)}</small>
         </div>
+      ${activityLabel(endsAt)}
     </article>
     `;
 }
@@ -69,6 +70,41 @@ function findHighestBidder(bids) {
     return sameAmount && isNewer ? bid : highest;
   }, null);
   return highestBid;
+}
+
+function activityLabel(endTime) {
+  const variants = {
+    active: {
+      text: "Active",
+      className: "",
+    },
+    endingSoon: {
+      text: "Ending Soon",
+      className: "",
+    },
+    ended: {
+      text: "Ended",
+      className: "",
+    },
+  };
+
+  const timeLeft = new Date(endTime).getTime() - Date.now();
+  const twoDaysInMilliseconds = 2 * 24 * 60 * 60 * 1000;
+
+  let activity;
+
+  if (timeLeft <= 0) {
+    activity = variants.ended;
+  } else if (timeLeft <= twoDaysInMilliseconds) {
+    activity = variants.endingSoon;
+  } else {
+    activity = variants.active;
+  }
+  return /*HTML*/ `
+    <div class=" ${activity.className}">
+      <small>${activity.text}</small>
+    </div>
+  `;
 }
 
 /*
