@@ -3,19 +3,9 @@ import { renderButton } from "../../components/buttons.js";
 import { formatDate } from "../../utils/formatDate.js";
 
 export default function ListingCard(listing = {}) {
-  const {
-    id,
-    title,
-    description,
-    tags,
-    media,
-    created,
-    endsAt,
-    _count,
-    seller,
-    bids,
-  } = listing;
-  console.log(media);
+  const { id, title, description, tags, media, created, endsAt, seller, bids } =
+    listing;
+  const currentBid = findHighestBidder(bids);
   return /*HTML*/ `
     <article data-listing-id="${id}">
       ${displayItemCardImage(media[0])}
@@ -32,6 +22,15 @@ export default function ListingCard(listing = {}) {
       </div>
       <p>${description}</p>
       <div class="flex gap-(--radius-small) flex-wrap">${generateTags(tags)}</div>
+      <div class="flex justify-between">
+        <small>Current Bid</small>
+        <p class="font-bold">
+          ${currentBid ? `${currentBid.amount} credits` : "No bids yet"}</p>
+      </div>
+      <div class="flex justify-between">
+          <small>Deadline</small>
+          <small>${formatDate(endsAt)}</small>
+        </div>
     </article>
     `;
 }
@@ -58,6 +57,18 @@ function generateTags(tags = []) {
     `,
     )
     .join("");
+}
+
+function findHighestBidder(bids) {
+  const highestBid = (bids ?? []).reduce((highest, bid) => {
+    if (!highest || bid.amount > highest.amount) return bid;
+
+    const sameAmount = bid.amount === highest.amount;
+    const isNewer = new Date(bid.created) > new Date(highest.created);
+
+    return sameAmount && isNewer ? bid : highest;
+  }, null);
+  return highestBid;
 }
 
 /*
