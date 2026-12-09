@@ -3,16 +3,15 @@ import { LoadingCard } from "../components/loading.js";
 import { feedbackMessageBox } from "../components/confirmationPopUp.js";
 import { getAllListings } from "../api/listings.js";
 
-export function setupListingFeed(containerSelector) {
+export function setupListingFeed() {
   const CARD_PER_PAGE = 6;
-  const container = document.querySelector(containerSelector);
+  const container = document.querySelector("#listing-home-display");
   if (!container) return;
   // const query = getSearchQuery(); for search later
-  setupListings(containerSelector, CARD_PER_PAGE);
+  setupListings(container, CARD_PER_PAGE);
 }
-export function setupListings(containerSelector, cardPerPage) {
+export function setupListings(container, cardPerPage) {
   let page = 1;
-  const container = document.querySelector(containerSelector);
   const loadButton = document.querySelector("#load-more-button");
 
   async function loadListings() {

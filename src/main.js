@@ -14,7 +14,7 @@ function Main() {
           ${content}
         </main>
     `;
-  setupListingFeed("#listing-home-display");
+  setupListingFeed();
 }
 burgerMenuListener();
 

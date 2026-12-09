@@ -1,8 +1,4 @@
-import { createListingList } from "../components/listing/listingList.js";
 import { secondaryButton } from "../components/buttons.js";
-import { LoadingCard } from "../components/loading.js";
-import { feedbackMessageBox } from "../components/confirmationPopUp.js";
-import { getAllListings } from "../api/listings.js";
 
 export default function HomePage() {
   return /*HTML*/ `
@@ -16,10 +12,3 @@ export default function HomePage() {
     </section>
   `;
 }
-
-// function displayListings() {
-//   console.log();
-//   return /*HTML*/ `
-//   <div>${createListingList()}</div>
-//   `;
-// }
