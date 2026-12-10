@@ -7,8 +7,17 @@ export default async function ListingPage(match) {
   return /*HTML*/ `
     <section>
         ${renderBackButtonLink("Back", "/#")}
-        <h1>${listing.title}</h1>
-      <p>${listing.description}</p>
+          <section class="bg-(--color-white)">
+            <h1>${listing.title}</h1>
+            <p>${listing.description}</p>
+          </section>
+          <section class="bg-(--color-white)">
+          
+          </section>
+          <section class="bg-(--color-white)">
+          
+          </section>
+        
     </section>
     
     `;
