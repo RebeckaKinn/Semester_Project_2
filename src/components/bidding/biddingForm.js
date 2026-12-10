@@ -12,9 +12,9 @@ export function renderBiddingForm(listingId = "") {
 
 export function renderBiddingFormForSingleListing(listingId = "") {
   return /*HTML*/ `
-    <div>
+    <div class="flex flex-col gap-(--space2-8) max-w-[500px] min-[600px]:max-w-[357px]">
         ${renderInputField("", `add-bid-input-${listingId}`, "add-bid-input", "number", "Enter credits amount")}
-        ${renderButton("Place Bid", "", "", "enter-bid-button")}
+        ${renderButton("Place Bid", "", "max-w-full", "enter-bid-button")}
     </div>
     `;
 }

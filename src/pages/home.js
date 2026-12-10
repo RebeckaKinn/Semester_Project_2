@@ -1,9 +1,12 @@
 import { secondaryButton } from "../components/buttons.js";
+import SearchHeader from "../components/filter/search.js";
 
 export default function HomePage() {
   return /*HTML*/ `
     <section>
-      <div>testing</div>
+      <div>
+        ${SearchHeader()}
+      </div>
       
       <section>
         <h2>Listings</h2>
