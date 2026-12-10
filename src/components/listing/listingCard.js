@@ -12,7 +12,7 @@ export default function ListingCard(listing = {}) {
   const currentBid = findHighestBidder(bids);
   return /*HTML*/ `
     <article data-listing-id="${id}">
-      ${displayItemCardImage(media[0])}
+      <div class="w-full h-[200px]">${displayItemCardImage(media[0])}</div>
       <div class="article-content">
         <h4 class="line-clamp-1">${title}</h4>
         <div>
@@ -37,26 +37,24 @@ export default function ListingCard(listing = {}) {
             <small>${formatDate(endsAt)}</small>
           </div>
         ${activityLabel(endsAt)}
-        ${renderBiddingForm()}
+        ${renderBiddingForm(id)}
         ${renderLink("View Details", `#/auctions/listings/${encodeURIComponent(id)}`)}
       </div>
     </article>
     `;
 }
 
-function displayItemCardImage(media = {}) {
+export function displayItemCardImage(media = {}) {
   const { url, alt = "" } = media;
   return /*HTML*/ `
-    <div class="w-full h-[200px]">
       <img 
         src=${url || DefaultImage} 
         alt="${alt}"
         onerror="this.onerror=null; this.src='${DefaultImage}'">
-    </div>
   `;
 }
 
-function generateTags(tags = []) {
+export function generateTags(tags = []) {
   if (tags.length === 0)
     return /*HTML*/ `<small class="text-(--color-medium-gray) italic">No tags added</small>`;
   return tags
@@ -70,7 +68,7 @@ function generateTags(tags = []) {
     .join("");
 }
 
-function findHighestBidder(bids) {
+export function findHighestBidder(bids) {
   const highestBid = (bids ?? []).reduce((highest, bid) => {
     if (!highest || bid.amount > highest.amount) return bid;
 

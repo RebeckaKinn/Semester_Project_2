@@ -95,7 +95,7 @@
   /*LAYOUT DESKTOP*/
 
   --max-content-width: 1200px;
-  --spacing: var(--space5-24);
+  --spacing: var(--space7-48);
   --page-margin: var(--space7-48);
   --grid-columns: 4;
 
@@ -110,6 +110,11 @@
 }
 
 /* MOBILE */
+@media (max-width: 1000px) {
+  :root {
+    --spacing: var(--space5-24);
+  }
+}
 @media (max-width: 766px) {
   :root {
     --fontsize-h1: 28px;
