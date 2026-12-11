@@ -33,7 +33,7 @@ export function renderInputField(
 
 export function checkboxSlider() {
   return /*HTML*/ `
-    <div class="flex gap-(--space4-16) items-center w-full">
+    <div class="flex gap-(--space4-16) items-center w-max">
       <label class="slider" for="filter-active-listings">
         <input type="checkbox" id="filter-active-listings" />
         <div class="circle"></div>

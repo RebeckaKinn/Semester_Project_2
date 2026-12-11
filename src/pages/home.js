@@ -1,11 +1,13 @@
 import { secondaryButton } from "../components/buttons.js";
-import SearchHeader from "../components/filter/search.js";
+import { renderSearchBar } from "../components/filter/search.js";
+import { FilterHeader } from "../components/filter/filter.js";
 
 export default function HomePage() {
   return /*HTML*/ `
     <section>
-      <div class="flex gap-(--space6-32)">
-        ${SearchHeader()}
+      <div class="flex gap-(--space6-32) max-[766px]:flex-col">
+        ${renderSearchBar()}
+        ${FilterHeader()}
       </div>
       
       <section>

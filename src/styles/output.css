@@ -590,6 +590,19 @@
       border-bottom-color: var(--color-primary);
     }
   }
+  @media (width < 766px) {
+    .max-\[766px\]\:order-last {
+      order: 9999;
+    }
+    .max-\[766px\]\:flex-col {
+      flex-direction: column;
+    }
+  }
+  @media (width < 600px) {
+    .max-\[600px\]\:flex-col {
+      flex-direction: column;
+    }
+  }
   @media (width < 430px) {
     .max-\[430px\]\:grid-cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));
