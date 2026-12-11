@@ -22,7 +22,8 @@
     }
   }
 
-  .burger-button {
+  .burger-button,
+  .filter-button {
     display: none;
   }
 
@@ -37,6 +38,7 @@
     column-gap: var(--space7-48);
   }
 
+  /*Loading card*/
   .loading-card > div {
     background-color: #2564eb37;
     max-width: 400px;
@@ -118,7 +120,8 @@
   }
   /* MOBILE */
   @media (max-width: 766px) {
-    .burger-button {
+    .burger-button,
+    .filter-button {
       display: inline-flex;
       min-width: 0;
       max-width: none;
@@ -132,7 +135,8 @@
       box-shadow: none;
     }
 
-    .burger-button:hover {
+    .burger-button:hover,
+    .filter-button:hover {
       box-shadow: none;
     }
 
@@ -151,7 +155,12 @@
       }
     }
 
-    #main-navigation[data-open="true"] {
+    #filter {
+      display: none;
+    }
+
+    #main-navigation[data-open="true"],
+    #filter[data-open="true"] {
       display: block;
     }
   }
