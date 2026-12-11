@@ -4,7 +4,7 @@ import SearchHeader from "../components/filter/search.js";
 export default function HomePage() {
   return /*HTML*/ `
     <section>
-      <div>
+      <div class="flex gap-(--space6-32)">
         ${SearchHeader()}
       </div>
       

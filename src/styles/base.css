@@ -140,6 +140,10 @@
     border: var(--border-input);
     border-radius: var(--radius-medium);
   }
+  input[type="text"]#search-input,
+  input[type="text"]#filter-input {
+    border-radius: var(--radius-full);
+  }
   input::placeholder,
   textarea::placeholder {
     color: var(--color-medium-gray);
