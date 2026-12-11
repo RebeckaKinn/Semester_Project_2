@@ -41,6 +41,7 @@ function renderFilterButton() {
       aria-controls="filter"
       aria-expanded="false">
       <img src="${FilterIcon}" alt="" class="max-w-(--space6-32) max-h-(--space6-32)">
+      <small id="filter-label" class="text-(--color-primary) ">Open Filter</small>
     </button>
   `;
 }
