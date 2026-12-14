@@ -117,6 +117,8 @@
 }
 @media (max-width: 766px) {
   :root {
+    --fontsize-display: 36px;
+    --lineheight-display: 44px;
     --fontsize-h1: 28px;
     --fontsize-h2: 24px;
     --fontsize-h3: 20px;

@@ -111,6 +111,14 @@
     border-radius: var(--radius-full);
   }
 
+  .login-container {
+    min-height: 60vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+    align-items: center;
+  }
+
   /*LISTENERS*/
 
   @media (max-width: 1200px) {
@@ -162,6 +170,15 @@
     #main-navigation[data-open="true"],
     #filter[data-open="true"] {
       display: block;
+    }
+
+    .login-container {
+      min-height: 60vh;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      justify-items: center;
+      align-items: center;
     }
   }
 }
