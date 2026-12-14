@@ -189,7 +189,7 @@
   }
 
   article {
-    /* max-width: 300px; */
+    max-width: 500px;
     width: 100%;
     min-height: min-content;
     display: flex;
