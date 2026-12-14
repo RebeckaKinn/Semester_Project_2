@@ -18,11 +18,11 @@ export function FilterHeader() {
 }
 export function renderFilterBar() {
   return renderInputField(
-    "Filter by tags",
+    "Filter by tag",
     "filter-input",
     "filter",
     "text",
-    "Separate with comma",
+    "Enter tag e.g. 'antique'",
   );
 }
 

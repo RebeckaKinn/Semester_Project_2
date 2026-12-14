@@ -6,7 +6,15 @@ GET
 */
 import { apiRequest } from "./client.js";
 
-export async function getAllListings(page = 1, limit = 10) {
+//One function to get all listings (search and filter included)
+
+export async function getListings({
+  query = "",
+  tag = "",
+  activeOnly = false,
+  page = 1,
+  limit = 10,
+} = {}) {
   const params = new URLSearchParams({
     _seller: "true",
     _bids: "true",
@@ -15,17 +23,27 @@ export async function getAllListings(page = 1, limit = 10) {
     sort: "created",
     sortOrder: "desc",
   });
-  return await apiRequest(`/auction/listings?${params}`);
-}
 
-export async function getAllActiveListings(page = 1, limit = 10) {
-  const params = new URLSearchParams({
-    _active: "true",
-    _bids: "true",
-    limit: String(limit),
-    page: String(page),
-  });
-  return await apiRequest(`/auction/listings?${params}`);
+  const searchQuery = query.trim();
+  const selectedTag = tag.trim();
+
+  if (searchQuery) {
+    params.set("q", searchQuery);
+  }
+
+  if (selectedTag) {
+    params.set("_tag", selectedTag);
+  }
+
+  if (activeOnly) {
+    params.set("_active", "true");
+  }
+
+  const endpoint = searchQuery
+    ? "/auction/listings/search"
+    : "/auction/listings";
+
+  return apiRequest(`${endpoint}?${params}`);
 }
 
 export async function getListingById(id) {
@@ -63,14 +81,55 @@ export async function bidOnListings(id, amount) {
   });
 }
 
-export async function searcListings(query, page = 1, limit = 10) {
-  const params = new URLSearchParams({
-    q: query,
-    _seller: "false",
-    _bids: "true",
-    limit: String(limit),
-    page: String(page),
-  });
+// export async function searcListings(query, page = 1, limit = 10) {
+//   const params = new URLSearchParams({
+//     q: query,
+//     _seller: "true",
+//     _bids: "true",
+//     limit: String(limit),
+//     page: String(page),
+//     sort: "created",
+//     sortOrder: "desc",
+//   });
 
-  return await apiRequest(`/auction/listings/search?${params}`);
-}
+//   return await apiRequest(`/auction/listings/search?${params}`);
+// }
+
+// export async function filterListingsByTag(query, page = 1, limit = 10) {
+//   const params = new URLSearchParams({
+//     _seller: "true",
+//     _bids: "true",
+//     _tag: query,
+//     limit: String(limit),
+//     page: String(page),
+//     sort: "created",
+//     sortOrder: "desc",
+//   });
+
+//   return await apiRequest(`/auction/listings?${params}`);
+// }
+
+// export async function getAllListings(page = 1, limit = 10) {
+//   const params = new URLSearchParams({
+//     _seller: "true",
+//     _bids: "true",
+//     limit: String(limit),
+//     page: String(page),
+//     sort: "created",
+//     sortOrder: "desc",
+//   });
+//   return await apiRequest(`/auction/listings?${params}`);
+// }
+
+// export async function getAllActiveListings(page = 1, limit = 10) {
+//   const params = new URLSearchParams({
+//     _seller: "true",
+//     _bids: "true",
+//     _active: "true",
+//     limit: String(limit),
+//     page: String(page),
+//     sort: "created",
+//     sortOrder: "desc",
+//   });
+//   return await apiRequest(`/auction/listings?${params}`);
+// }

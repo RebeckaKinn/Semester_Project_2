@@ -210,6 +210,9 @@
   .grid {
     display: grid;
   }
+  .hidden {
+    display: none;
+  }
   .inline-flex {
     display: inline-flex;
   }
@@ -595,11 +598,6 @@
       order: 9999;
     }
     .max-\[766px\]\:flex-col {
-      flex-direction: column;
-    }
-  }
-  @media (width < 600px) {
-    .max-\[600px\]\:flex-col {
       flex-direction: column;
     }
   }
