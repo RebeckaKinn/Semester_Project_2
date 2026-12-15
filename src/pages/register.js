@@ -16,6 +16,7 @@ export default function RegisterPage() {
                 <small class="text-(--color-medium-gray)">Already have an account?</small>
                 <a href="#/" class="text-(length:--fontsize-caption) leading-(--lineheight-caption)">Sign in</a>
             </p>
+             <span id="register_feedback"></span>
           </form>
 
     </section>

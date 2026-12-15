@@ -15,8 +15,9 @@ export default function LoginPage() {
                 <small class="text-(--color-medium-gray)">Don't have an account?</small>
                 <a href="#/" class="text-(length:--fontsize-caption) leading-(--lineheight-caption)">Register here</a>
             </p>
+           <span id="login_feedback"></span>
           </form>
-
+        
     </section>
   `;
 }
