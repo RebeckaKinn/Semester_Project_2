@@ -1,10 +1,12 @@
 import HomePage from "./pages/home.js";
 import LoginPage from "./pages/login.js";
+import RegisterPage from "./pages/register.js";
 import ListingPage from "./pages/listing.js";
 
 const routes = [
   { pattern: /^\/$/, render: HomePage, public: true },
   { pattern: /^\/login$/, render: LoginPage, public: true },
+  { pattern: /^\/register$/, render: RegisterPage, public: true },
   {
     pattern: /^\/auctions\/listings\/([^/]+)$/,
     render: ListingPage,
