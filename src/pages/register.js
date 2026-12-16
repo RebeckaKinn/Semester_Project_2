@@ -8,13 +8,13 @@ export default function RegisterPage() {
 
           <form action="/register" method="post">
               <h2>Create Account</h2>
-              ${renderInputField("Name", "new_username", "register", "text", "my_username")}
-              ${renderInputField("Email", "new_email", "register", "email", "first.last@stud.noroff.no")}
-              ${renderInputField("Password", "new_password", "register", "password", "your_password")}
+              ${renderInputField("Name", "new_username", "name", "text", "my_username")}
+              ${renderInputField("Email", "new_email", "email", "email", "first.last@stud.noroff.no")}
+              ${renderInputField("Password", "new_password", "password", "password", "your_password")}
             <button type="submit" class="max-w-full w-full">Register</button>
             <p>
                 <small class="text-(--color-medium-gray)">Already have an account?</small>
-                <a href="#/" class="text-(length:--fontsize-caption) leading-(--lineheight-caption)">Sign in</a>
+                <a href="#/login" class="text-(length:--fontsize-caption) leading-(--lineheight-caption)">Sign in</a>
             </p>
              <span id="register_feedback"></span>
           </form>

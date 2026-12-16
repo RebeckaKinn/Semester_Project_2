@@ -2,6 +2,7 @@ import HomePage from "./pages/home.js";
 import LoginPage from "./pages/login.js";
 import RegisterPage from "./pages/register.js";
 import ListingPage from "./pages/listing.js";
+import ProfilePage from "./pages/profile.js";
 
 const routes = [
   { pattern: /^\/$/, render: HomePage, public: true },
@@ -11,6 +12,11 @@ const routes = [
     pattern: /^\/auctions\/listings\/([^/]+)$/,
     render: ListingPage,
     public: true,
+  },
+  {
+    pattern: /^\/auction\/profiles\/([^/]+)$/,
+    render: ProfilePage,
+    public: false,
   },
 ];
 

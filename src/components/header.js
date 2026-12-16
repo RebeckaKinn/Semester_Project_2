@@ -55,6 +55,10 @@ function renderNav() {
     (window.location.hash.slice(1).split("?")[0] || "/").replace(/\/+$/, "") ||
     "/";
 
+  const authNav = isAuthenticated()
+    ? renderUserNavElements(currentPath)
+    : renderDefaultNavElements();
+
   return /*HTML*/ `
     <ul class="flex gap-(--space5-24) items-center 
       max-[767px]:flex-col max-[767px]:max-w-[400px] max-[767px]:min-w-[150px] 
@@ -62,7 +66,7 @@ function renderNav() {
       max-[767px]:px-(--space4-16) max-[767px]:py-(--space5-24)">
       <li class="max-[767px]:w-full">${renderHyperLinkNav("Browse", "#/", "/", currentPath)}</li>
      
-      ${renderDefaultNavElements()}
+      ${authNav}
     </ul>
   `;
 }
@@ -73,22 +77,23 @@ function renderDefaultNavElements() {
   `;
 }
 function renderUserNavElements(currentPath) {
+  const { avatar, credits, userName } = getCurrentLogInCredentials();
   return /*HTML*/ `
     <li class="max-[767px]:w-full">${renderHyperLinkNav("Create Listing", "#/createListing", "/createListing", currentPath)}</li>
     <li>
-      <a href="#/profile" class="flex gap-(--space5-24)">
-      ${renderUserCredits(1000)}
-      ${renderUserHeaderIcon()}
+      <a href="#/auction/profiles/${encodeURIComponent(userName)}" class="flex gap-(--space5-24)">
+      ${renderUserCredits(Number(credits || 0))}
+      ${renderUserHeaderIcon(avatar)}
       </a>
       
     </li>
     `;
 }
 
-function renderUserHeaderIcon() {
+function renderUserHeaderIcon(avatar) {
   return /*HTML*/ `
     <div class="h-[32px] aspect-square">
-      ${renderUserIcon()}
+      ${renderUserIcon(avatar)}
     </div>
   `;
 }

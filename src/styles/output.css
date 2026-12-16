@@ -237,6 +237,12 @@
   .h-\[32px\] {
     height: 32px;
   }
+  .h-\[96px\] {
+    height: 96px;
+  }
+  .h-\[180px\] {
+    height: 180px;
+  }
   .h-\[200px\] {
     height: 200px;
   }
@@ -275,6 +281,9 @@
   }
   .w-\(--space4-16\) {
     width: var(--space4-16);
+  }
+  .w-\[96px\] {
+    width: 96px;
   }
   .w-fit {
     width: fit-content;
@@ -369,6 +378,9 @@
   .self-center {
     align-self: center;
   }
+  .overflow-hidden {
+    overflow: hidden;
+  }
   .rounded-\(--radius-full\) {
     border-radius: var(--radius-full);
   }
@@ -431,6 +443,9 @@
   }
   .bg-\[transparent\] {
     background-color: transparent;
+  }
+  .object-cover {
+    object-fit: cover;
   }
   .object-left {
     object-position: left;
