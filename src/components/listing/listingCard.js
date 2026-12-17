@@ -6,7 +6,7 @@ import { renderBiddingForm } from "../../components/bidding/biddingForm.js";
 remove renderBiddingForm if you are not logged in!
 */
 
-export default function ListingCard(listing = {}) {
+export default function ListingCard(listing = {}, auth = false) {
   const { id, title, description, tags, media, created, endsAt, seller, bids } =
     listing;
   const currentBid = findHighestBidder(bids);
@@ -37,7 +37,7 @@ export default function ListingCard(listing = {}) {
             <small>${formatDate(endsAt)}</small>
           </div>
         ${activityLabel(endsAt)}
-        ${renderBiddingForm(id)}
+        ${auth ? renderBiddingForm(id) : ""}
         ${renderLink("View Details", `#/auctions/listings/${encodeURIComponent(id)}`)}
       </div>
     </article>

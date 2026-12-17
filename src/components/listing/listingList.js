@@ -1,5 +1,7 @@
 import ListingCard from "./listingCard.js";
+import { isAuthenticated } from "../../api/auth.js";
 
 export function createListingList(listing = []) {
-  return listing.map((item) => ListingCard(item)).join("");
+  const auth = isAuthenticated();
+  return listing.map((item) => ListingCard(item, auth)).join("");
 }

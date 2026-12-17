@@ -7,6 +7,7 @@ import {
   generateTags,
   findHighestBidder,
 } from "../components/listing/listingCard.js";
+import { isAuthenticated } from "../api/auth.js";
 
 export default async function ListingPage(match) {
   const id = match[1];
@@ -52,14 +53,18 @@ export default async function ListingPage(match) {
             <h2>Bid History</h2>
             <div class="flex flex-col gap-(--space5-24) max-[800px]:gap-(--space4-16)">${displayBiddingHistory(bids)}</div>
           </section>
-          <section class="bg-(--color-white) gap-(--space5-24)">
-            <h2>Place Bid</h2>
-            <p><small>Amount must be higher than the current highest bid.</small></p>
-            ${renderBiddingFormForSingleListing(id)}
-          </section>
-        
-    </section>
-    
+          ${
+            isAuthenticated()
+              ? /*HTML*/ `
+            <section class="bg-(--color-white) gap-(--space5-24)">
+              <h2>Place Bid</h2>
+              <p><small>Amount must be higher than the current highest bid.</small></p>
+              ${renderBiddingFormForSingleListing(id)}
+            </section>
+            `
+              : ""
+          }
+    </section>  
     `;
 }
 
