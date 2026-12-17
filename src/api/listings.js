@@ -1,9 +1,3 @@
-/*
-An example query filtering for active listings with the my_tag tag.
-
-GET
-/auction/listings?_tag=my_tag&_active=true
-*/
 import { apiRequest } from "./client.js";
 
 //One function to get all listings (search and filter included)
@@ -80,56 +74,3 @@ export async function bidOnListings(id, amount) {
     body: JSON.stringify(amount),
   });
 }
-
-// export async function searcListings(query, page = 1, limit = 10) {
-//   const params = new URLSearchParams({
-//     q: query,
-//     _seller: "true",
-//     _bids: "true",
-//     limit: String(limit),
-//     page: String(page),
-//     sort: "created",
-//     sortOrder: "desc",
-//   });
-
-//   return await apiRequest(`/auction/listings/search?${params}`);
-// }
-
-// export async function filterListingsByTag(query, page = 1, limit = 10) {
-//   const params = new URLSearchParams({
-//     _seller: "true",
-//     _bids: "true",
-//     _tag: query,
-//     limit: String(limit),
-//     page: String(page),
-//     sort: "created",
-//     sortOrder: "desc",
-//   });
-
-//   return await apiRequest(`/auction/listings?${params}`);
-// }
-
-// export async function getAllListings(page = 1, limit = 10) {
-//   const params = new URLSearchParams({
-//     _seller: "true",
-//     _bids: "true",
-//     limit: String(limit),
-//     page: String(page),
-//     sort: "created",
-//     sortOrder: "desc",
-//   });
-//   return await apiRequest(`/auction/listings?${params}`);
-// }
-
-// export async function getAllActiveListings(page = 1, limit = 10) {
-//   const params = new URLSearchParams({
-//     _seller: "true",
-//     _bids: "true",
-//     _active: "true",
-//     limit: String(limit),
-//     page: String(page),
-//     sort: "created",
-//     sortOrder: "desc",
-//   });
-//   return await apiRequest(`/auction/listings?${params}`);
-// }

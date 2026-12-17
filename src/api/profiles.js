@@ -17,9 +17,9 @@ export async function updateProfile(name, profileData) {
   });
 }
 
-export async function getAllListingsByProfile(name, page = 1, limit = 10) {
+export async function getAllListingsByProfile(name) {
   return await apiRequest(
-    `/auction/profiles/${encodeURIComponent(name)}/listings?limit=${limit}&page=${page}`,
+    `/auction/profiles/${encodeURIComponent(name)}/listings`,
   );
 }
 

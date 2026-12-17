@@ -72,7 +72,7 @@ function displayListingInfo(name, bids, credits, deadline) {
   return /*HTML*/ `
     <div class="flex justify-between items-center min-h-[28px]">
       <small class="text-(--color-medium-gray)">Seller</small>
-      <a href="" class="font-normal text-(length:--fontsize-button) leading-(--lineheight-button)">
+      <a href="#/auction/profiles/${encodeURIComponent(name)}" class="font-normal text-(length:--fontsize-button) leading-(--lineheight-button)">
       ${name}
       </a>
     </div>

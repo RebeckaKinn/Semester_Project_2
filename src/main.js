@@ -3,6 +3,7 @@ import { renderRoute, startRouter } from "./router.js";
 import Header from "./components/header.js";
 import { setupListingFeed } from "./handlers/listingsHandler.js";
 import { eventListener } from "./handlers/generalListener.js";
+import { setupProfileListings } from "./handlers/profileHandler.js";
 import {
   LoginListener,
   LogoutListener,
@@ -23,6 +24,10 @@ async function Main() {
   LoginListener();
   RegisterListener();
   LogoutListener();
+  const profileDisplay = document.querySelector("#profile-menu-display");
+  if (profileDisplay) {
+    setupProfileListings(profileDisplay.dataset.profileName);
+  }
 }
 eventListener("burger-menu", "main-navigation", "close menu", "Open menu");
 eventListener(

@@ -24,7 +24,7 @@ export default async function ProfilePage(match) {
       <section class="bg-(--color-white)">
         ${renderProfileMenu()}
       </section>
-      <section class="bg-(--color-white)" id="profile-menu-display"></section>
+      <section class="bg-(--color-white)" id="profile-menu-display" data-profile-name="${userName}"></section>
     </section>
   `;
 }

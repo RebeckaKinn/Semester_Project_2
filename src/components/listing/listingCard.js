@@ -15,7 +15,7 @@ export default function ListingCard(listing = {}, auth = false) {
         <div>
           <div>
             <small>By</small>
-            <a href="" class="font-normal text-(length:--fontsize-caption) leading-(--lineheight-caption)">${seller.name}</a>
+            <a href="#/auction/profiles/${encodeURIComponent(seller.name)}" class="font-normal text-(length:--fontsize-caption) leading-(--lineheight-caption)">${seller.name}</a>
           </div>
           <div class="text-(--color-medium-gray)">
             <small>Posted</small>
