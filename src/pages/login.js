@@ -6,10 +6,10 @@ export default function LoginPage() {
     <section class="login-container">
         ${WelcomeInfo()}
 
-          <form action="/login" method="post" id="login-form">
+          <form action="/login" method="post" id="login-form" autocomplete="on">
               <h2>Sign In</h2>
-              ${renderInputField("Email", "email", "email", "email", "first.last@stud.noroff.no")}
-              ${renderInputField("Password", "password", "password", "password", "your_password")}
+              ${renderInputField("Email", "email", "email", "email", "first.last@stud.noroff.no", "", "username")}
+              ${renderInputField("Password", "password", "password", "password", "your_password", "", "current-password")}
             <button type="submit" class="max-w-full w-full">Login</button>
              <p>
                 <small class="text-(--color-medium-gray)">Don't have an account?</small>

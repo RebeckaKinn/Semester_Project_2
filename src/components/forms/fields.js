@@ -5,6 +5,7 @@ export function renderInputField(
   type,
   placeholder,
   action = "",
+  autocomplete = "off",
 ) {
   const labelAction = {
     required: {
@@ -24,7 +25,7 @@ export function renderInputField(
         type="${type}"
         id="${id}"
         name="${name}"
-        autoComplete="on"
+        autocomplete="${autocomplete}"
         placeholder="${placeholder}"
       />
     </div>

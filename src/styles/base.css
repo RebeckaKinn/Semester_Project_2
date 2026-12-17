@@ -109,7 +109,12 @@
     transition: box-shadow 200ms ease-in-out;
   }
 
-  button:hover {
+  button:disabled {
+    color: var(--color-light-gray);
+    background-color: var(--color-border);
+  }
+
+  button:hover:not(:disabled) {
     box-shadow: var(--shadow-button);
   }
 

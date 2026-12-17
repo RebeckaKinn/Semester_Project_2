@@ -6,7 +6,7 @@ export default function RegisterPage() {
     <section class="login-container">
         ${WelcomeInfo()}
 
-          <form action="/register" method="post">
+          <form action="/register" method="post" id="register-form" autocomplete="off">
               <h2>Create Account</h2>
               ${renderInputField("Name", "new_username", "name", "text", "my_username")}
               ${renderInputField("Email", "new_email", "email", "email", "first.last@stud.noroff.no")}

@@ -3,7 +3,11 @@ import { renderRoute, startRouter } from "./router.js";
 import Header from "./components/header.js";
 import { setupListingFeed } from "./handlers/listingsHandler.js";
 import { eventListener } from "./handlers/generalListener.js";
-import { LoginListener, LogoutListener } from "./handlers/auth.js";
+import {
+  LoginListener,
+  LogoutListener,
+  RegisterListener,
+} from "./handlers/auth.js";
 
 async function Main() {
   const app = document.querySelector("#app");
@@ -17,6 +21,7 @@ async function Main() {
     `;
   setupListingFeed();
   LoginListener();
+  RegisterListener();
   LogoutListener();
 }
 eventListener("burger-menu", "main-navigation", "close menu", "Open menu");

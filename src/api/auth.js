@@ -21,7 +21,7 @@ export async function register(name, email, password) {
     method: "POST",
     body: JSON.stringify(userData),
   });
-  await updateUserStorage(result.data.name, result.data.accessToken);
+  await login(email, password);
   return result.data;
 }
 
@@ -53,7 +53,12 @@ export function logout() {
 export function isAuthenticated() {
   return Boolean(localStorage.getItem("accessToken"));
 }
-function saveTokenInLocalStorage(accessToken, userName, credits = 0, avatar = {}) {
+function saveTokenInLocalStorage(
+  accessToken,
+  userName,
+  credits = 0,
+  avatar = {},
+) {
   localStorage.setItem("accessToken", accessToken);
   localStorage.setItem("userName", userName);
   localStorage.setItem("credits", credits);
