@@ -1,5 +1,6 @@
 import DefaultProfileImage from "../../assets/default/profile_default.webp";
 import DefaultImage from "../../assets/default/default_img.jpg";
+import { renderHyperLinkNav } from "../../components/buttons.js";
 
 export function renderUserCredits(credits = 0) {
   return /*HTML*/ `
