@@ -4,13 +4,16 @@ import {
   renderUserCredits,
   renderUserIcon,
 } from "../components/profile/information.js";
+import { getCurrentLogInCredentials } from "../api/auth.js";
 
 import { renderProfileMenu } from "../components/profile/header.js";
 import { secondaryButton } from "../components/buttons.js";
 
 export default async function ProfilePage(match) {
-  const userName = decodeURIComponent(match[1]);
-  const { data: profile } = await getProfileByName(userName);
+  const name = decodeURIComponent(match[1]);
+  const { data: profile } = await getProfileByName(name);
+  const { userName } = getCurrentLogInCredentials();
+  const auth = userName === name ? true : false;
 
   return /*HTML*/ `
     <section>
@@ -18,18 +21,23 @@ export default async function ProfilePage(match) {
         <div class="h-[200px]">
           ${renderUserBanner(profile.banner)}
         </div>
-        ${profileHeaderInformation(profile)}
+        ${profileHeaderInformation(profile, auth)}
       </div>
-
-      <section class="bg-(--color-white)">
-        ${renderProfileMenu()}
-      </section>
-      <section class="bg-(--color-white)" id="profile-menu-display" data-profile-name="${userName}"></section>
+      ${
+        auth
+          ? /*HTML*/ `
+        <section class="bg-(--color-white)">
+          ${renderProfileMenu()}
+        </section>
+        `
+          : ""
+      }
+      <section class="bg-(--color-white)" id="profile-menu-display" data-profile-name="${name}"></section>
     </section>
   `;
 }
 
-function profileHeaderInformation(profile) {
+function profileHeaderInformation(profile, auth = false) {
   const { avatar, name, bio, email, credits } = profile;
   return /*HTML*/ `
       <section class="bg-(--color-white)">
@@ -46,10 +54,16 @@ function profileHeaderInformation(profile) {
                 ${bio ? `<p>${bio}</p>` : ""}
               </div>
             </div>
-            <div class="flex flex-col justify-between max-[767px]:flex-row">
-              ${secondaryButton("Edit Profile", "", "edit-profile")}
-              ${renderUserCredits(Number(credits || 0))}
-            </div>
+            ${
+              auth
+                ? /*HTML*/ `
+              <div class="flex flex-col justify-between max-[767px]:flex-row">
+                ${secondaryButton("Edit Profile", "", "edit-profile")}
+                ${renderUserCredits(Number(credits || 0))}
+              </div>
+              `
+                : ""
+            }
           </div>
         </section>
   `;

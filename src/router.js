@@ -3,6 +3,7 @@ import LoginPage from "./pages/login.js";
 import RegisterPage from "./pages/register.js";
 import ListingPage from "./pages/listing.js";
 import ProfilePage from "./pages/profile.js";
+import { isAuthenticated } from "./api/auth.js";
 
 const routes = [
   { pattern: /^\/$/, render: HomePage, public: true },
@@ -33,6 +34,10 @@ export async function renderRoute() {
   const route = routes.find(({ pattern }) => pattern.test(path));
 
   if (route) {
+    if (route?.public === false && !isAuthenticated()) {
+      window.location.hash = "#/login";
+      return { content: LoginPage() };
+    }
     const match = path.match(route.pattern);
     return {
       content: await route.render(match),
