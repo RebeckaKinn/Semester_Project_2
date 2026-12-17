@@ -2,9 +2,6 @@ import DefaultImage from "../../assets/default/default_img.jpg";
 import { renderLink } from "../../components/buttons.js";
 import { formatDate } from "../../utils/formatDate.js";
 import { renderBiddingForm } from "../../components/bidding/biddingForm.js";
-/*
-remove renderBiddingForm if you are not logged in!
-*/
 
 export default function ListingCard(listing = {}, auth = false) {
   const { id, title, description, tags, media, created, endsAt, seller, bids } =

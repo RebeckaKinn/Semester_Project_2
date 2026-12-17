@@ -1,0 +1,40 @@
+import DefaultImage from "../../assets/default/default_img.jpg";
+import { renderLink } from "../../components/buttons.js";
+import { formatDate } from "../../utils/formatDate.js";
+
+export default function UserListingCard(listing = {}) {
+  const { id, title, description, media, created, endsAt, _count } = listing;
+
+  return /*HTML*/ `
+    <article data-listing-id="${id}">
+      <div class="w-full h-[200px]">${displayItemCardImage(media[0])}</div>
+      <div class="article-content">
+        <h4 class="line-clamp-1">${title}</h4>
+          <div class="text-(--color-medium-gray)">
+            <small>Posted</small>
+            <small>${formatDate(created)}</small>
+        </div>
+        <p class="line-clamp-3 min-h-[72px]">${description}</p>
+        <div class="flex justify-between">
+          <small>Bids</small>
+          <p class="font-bold">${_count}</p>
+        </div>
+        <div class="flex justify-between">
+            <small>Deadline</small>
+            <small>${formatDate(endsAt)}</small>
+          </div>
+        ${renderLink("Show Preview", `#/auctions/listings/${encodeURIComponent(id)}`)}
+      </div>
+    </article>
+    `;
+}
+
+export function displayItemCardImage(media = {}) {
+  const { url, alt = "" } = media;
+  return /*HTML*/ `
+      <img 
+        src=${url || DefaultImage} 
+        alt="${alt}"
+        onerror="this.onerror=null; this.src='${DefaultImage}'">
+  `;
+}
