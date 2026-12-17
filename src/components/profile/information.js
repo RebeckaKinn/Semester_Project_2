@@ -1,6 +1,5 @@
 import DefaultProfileImage from "../../assets/default/profile_default.webp";
 import DefaultImage from "../../assets/default/default_img.jpg";
-import { renderHyperLinkNav } from "../../components/buttons.js";
 
 export function renderUserCredits(credits = 0) {
   return /*HTML*/ `
@@ -27,6 +26,6 @@ export function renderUserBanner(banner = {}) {
   const alt = banner.alt || "";
 
   return /*HTML*/ `
-    <img class="" src="${url}" alt="${alt}">
+    <img class="overflow-hidden" src="${url}" alt="${alt}">
   `;
 }

@@ -36,7 +36,12 @@ export function destructiveButton(label, onClick, id = "") {
 }
 
 export function createButton(label, onClick, id = "") {
-  return renderButton(label, onClick, "bg-(--color-success)", id);
+  return renderButton(
+    `<img src="${AddIcon}" alt="" class="w-(--space4-16) h-(--space4-16) mr-(--space2-8)">${label}`,
+    onClick,
+    "bg-(--color-success)",
+    id,
+  );
 }
 
 export function outlineButton(label, onClick, id = "") {
