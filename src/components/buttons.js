@@ -93,7 +93,14 @@ export function renderBackButtonLink(label, href) {
     <img src="${BackArrow}" alt="" class="brightness-0 invert w-min h-min mr-(--space2-8)">
     ${label}
   `;
-  return renderLink(content, href);
+  return /*HTML*/ `
+    <a
+      href="${href}"
+      onclick="if (window.history.length > 1) { window.history.back(); return false; }"
+      class="${linkBaseClasses} ${linkVariants.main}">
+      ${content}
+    </a>
+  `;
 }
 
 export function createLink(label, href) {

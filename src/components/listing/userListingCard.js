@@ -17,7 +17,7 @@ export default function UserListingCard(listing = {}) {
         <p class="line-clamp-3 min-h-[72px]">${description}</p>
         <div class="flex justify-between">
           <small>Bids</small>
-          <p class="font-bold">${_count}</p>
+          <p class="font-bold">${_count.bids}</p>
         </div>
         <div class="flex justify-between">
             <small>Deadline</small>

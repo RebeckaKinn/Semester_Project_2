@@ -27,7 +27,7 @@ export default async function ListingPage(match) {
   const highestBid = findHighestBidder(bids);
   return /*HTML*/ `
     <section>
-      <div>${renderBackButtonLink("Back", "/#")}</div>
+      <div>${renderBackButtonLink("Back", "#/")}</div>
           <section class="bg-(--color-white) w-full 
           grid grid-cols-2
           max-[800px]:grid-cols-1">
