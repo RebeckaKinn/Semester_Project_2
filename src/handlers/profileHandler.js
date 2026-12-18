@@ -8,7 +8,11 @@ export function setupProfileListings(userName) {
   if (!container) return;
   initProfileListings(container, userName);
 }
-export function initProfileListings(container, userName) {
+export function initProfileListings(mainContainer, userName) {
+  const container = document.createElement("div");
+  container.className = "self-center listing-container";
+  mainContainer.replaceChildren(container);
+
   const CARD_LOADING_MAX = 10;
 
   async function loadListings() {
