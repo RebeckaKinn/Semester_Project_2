@@ -11,7 +11,7 @@ export function EditProfilePopUp(user = {}) {
     banner: { url: bannerUrl },
   } = user;
   return /*HTML*/ `
-              <form action="/auction/profiles/" method="post" id="edit-profile" autocomplete="off">
+              <form id="edit-profile-form" autocomplete="off">
                   <h2>Edit Profile</h2>
                   ${renderInputField("Avatar URL", "updatedAvatarUrl", "avatar", "text", "https://example.com/test.jpeg", "", "off", avatarUrl)}
                   ${renderInputField("Banner URL", "updatedBannerUrl", "banner", "text", "https://example.com/test.jpeg", "", "off", bannerUrl)}

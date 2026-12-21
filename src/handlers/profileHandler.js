@@ -13,6 +13,7 @@ import { DisplayUserWinHistory } from "../components/profile/userWins.js";
 
 import { EditProfilePopUp } from "../components/profile/editProfile.js";
 import { openModal } from "../components/modal.js";
+import { editProfileListener } from "./editListener.js";
 
 export function setupProfileListings(name) {
   const container = document.querySelector("#profile-menu-display");
@@ -138,6 +139,7 @@ async function initEditUser(name) {
     const user = await getProfileByName(name);
     const userData = user.data ?? [];
     openModal(EditProfilePopUp(userData));
+    editProfileListener();
   } catch (error) {
     noDataMessage(container, "Something went wrong!", error, "error");
   }

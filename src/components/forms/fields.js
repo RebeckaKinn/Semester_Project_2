@@ -72,9 +72,8 @@ export function renderTextArea(
       class="min-h-[90px]"
         id="${id}"
         name="${name}"
-        value="${value}"
         placeholder="${placeholder}"
-      ></textarea>
+      >${value}</textarea>
     </div>
   `;
 }
