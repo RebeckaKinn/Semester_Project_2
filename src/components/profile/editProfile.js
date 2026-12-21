@@ -17,8 +17,8 @@ export function EditProfilePopUp(user = {}) {
                   ${renderInputField("Banner URL", "updatedBannerUrl", "banner", "text", "https://example.com/test.jpeg", "", "off", bannerUrl)}
                   ${renderTextArea("Bio", "updatedBio", "bio", "Write something about yourself!", "", bio)}
                   <div class="flex gap-(--space5-24) w-full justify-end">
-                    ${outlineButton("Cancle", "")}
-                    <button type="submit">Register</button>
+                    ${outlineButton("Cancle", "", "close-modal-btn")}
+                    <button type="submit">Save Changes</button>
                   </div>
                  <span id="edit-profile-feedback"></span>
               </form>

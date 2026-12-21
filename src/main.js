@@ -9,8 +9,10 @@ import {
   LogoutListener,
   RegisterListener,
 } from "./handlers/auth.js";
+import { closeModal } from "./components/modal.js";
 
 async function Main() {
+  closeModal();
   const app = document.querySelector("#app");
   const { content } = await renderRoute();
 

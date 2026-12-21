@@ -5,10 +5,14 @@ import {
   getAllListingsByProfile,
   getAllBidsByProfile,
   getAllWinsByProfile,
+  getProfileByName,
 } from "../api/profiles.js";
 import { getCurrentLogInCredentials } from "../api/auth.js";
 import { DisplayUserBiddingHistory } from "../components/bidding/userBiddingHistory.js";
 import { DisplayUserWinHistory } from "../components/profile/userWins.js";
+
+import { EditProfilePopUp } from "../components/profile/editProfile.js";
+import { openModal } from "../components/modal.js";
 
 export function setupProfileListings(name) {
   const container = document.querySelector("#profile-menu-display");
@@ -71,6 +75,11 @@ export function initProfileListings(mainContainer, name) {
       selectProfileButton(winsBtn);
       loadUserWins(container, name);
     });
+
+    const editBtn = document.querySelector("#edit-profile");
+    editBtn.addEventListener("click", () => {
+      initEditUser(name);
+    });
   }
 
   loadListings();
@@ -119,6 +128,16 @@ async function loadUserWins(container, name) {
         "You have not won a bidding yet.",
         "",
       );
+  } catch (error) {
+    noDataMessage(container, "Something went wrong!", error, "error");
+  }
+}
+
+async function initEditUser(name) {
+  try {
+    const user = await getProfileByName(name);
+    const userData = user.data ?? [];
+    openModal(EditProfilePopUp(userData));
   } catch (error) {
     noDataMessage(container, "Something went wrong!", error, "error");
   }

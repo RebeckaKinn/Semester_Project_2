@@ -1,4 +1,22 @@
 @layer components {
+  .modal-overlay {
+    z-index: 1000;
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    background-color: rgba(0, 0, 0, 0.316);
+    backdrop-filter: blur(5px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay form {
+    box-shadow: var(--shadow-modal);
+    margin: var(--page-margin);
+  }
+
   .feedback-message-box {
     display: flex;
     flex-direction: column;
