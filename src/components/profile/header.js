@@ -27,6 +27,7 @@ function renderProfileMenuButton(label, view, selected = false) {
   return /*HTML*/ `
     <button
       type="button"
+      id="${view}"
       data-profile-view="${view}"
       aria-pressed="${selected}"
       class="flex min-w-0 max-w-fit h-[28px] items-center justify-start

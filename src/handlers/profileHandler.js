@@ -1,14 +1,21 @@
 import { createUserListingList } from "../components/listing/listingList.js";
 import { LoadingCard } from "../components/loading.js";
 import { feedbackMessageBox } from "../components/confirmationPopUp.js";
-import { getAllListingsByProfile } from "../api/profiles.js";
+import {
+  getAllListingsByProfile,
+  getAllBidsByProfile,
+  getAllWinsByProfile,
+} from "../api/profiles.js";
+import { getCurrentLogInCredentials } from "../api/auth.js";
+import { DisplayUserBiddingHistory } from "../components/bidding/userBiddingHistory.js";
+import { DisplayUserWinHistory } from "../components/profile/userWins.js";
 
-export function setupProfileListings(userName) {
+export function setupProfileListings(name) {
   const container = document.querySelector("#profile-menu-display");
   if (!container) return;
-  initProfileListings(container, userName);
+  initProfileListings(container, name);
 }
-export function initProfileListings(mainContainer, userName) {
+export function initProfileListings(mainContainer, name) {
   const container = document.createElement("div");
   container.className = "self-center listing-container";
   mainContainer.replaceChildren(container);
@@ -20,17 +27,52 @@ export function initProfileListings(mainContainer, userName) {
       LoadingCard(),
     ).join("");
     try {
-      const listings = await getAllListingsByProfile(userName);
+      const listings = await getAllListingsByProfile(name);
       const listingData = listings.data ?? [];
       if (listingData.length === 0) {
-        noListingsToShow(container);
+        noDataMessage(
+          container,
+          "No listings to show yet!",
+          "Come back later when there is something to display.",
+          "",
+        );
         return;
       }
       renderListings(container, listingData);
     } catch (error) {
-      displayError(container, error);
+      noDataMessage(container, "Something went wrong!", error, "error");
     }
   }
+  /*FOR TESTING. PUT BACK AFTER*/
+  // const { userName } = getCurrentLogInCredentials();
+  // const auth = userName === name ? true : false;
+  if (true) {
+    const listingsBtn = document.querySelector("#listings");
+    const bidsBtn = document.querySelector("#bids");
+    const winsBtn = document.querySelector("#wins");
+    if (!listingsBtn || !bidsBtn || !winsBtn) return;
+
+    const profileButtons = [listingsBtn, bidsBtn, winsBtn];
+    const selectProfileButton = (selectedButton) => {
+      profileButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button === selectedButton));
+      });
+    };
+
+    listingsBtn.addEventListener("click", () => {
+      selectProfileButton(listingsBtn);
+      loadListings();
+    });
+    bidsBtn.addEventListener("click", () => {
+      selectProfileButton(bidsBtn);
+      loadUserBids(container, name);
+    });
+    winsBtn.addEventListener("click", () => {
+      selectProfileButton(winsBtn);
+      loadUserWins(container, name);
+    });
+  }
+
   loadListings();
 }
 
@@ -40,19 +82,44 @@ function renderListings(container, listings = []) {
   container.innerHTML = listingMarkup;
 }
 
-function displayError(container, error = "") {
-  container.innerHTML = feedbackMessageBox(
-    "Something went wrong!",
-    "Could not load listings.",
-    "error",
-  );
-  console.error("Something went wrong when fetching listings.", error);
+function noDataMessage(container, title, desc, style) {
+  container.innerHTML = feedbackMessageBox(title, desc, style);
 }
 
-function noListingsToShow(container) {
-  container.innerHTML = feedbackMessageBox(
-    "No listings to show yet!",
-    "Come back later when there is something to display.",
-    "",
-  );
+async function loadUserBids(container, name) {
+  try {
+    const userBids = await getAllBidsByProfile(name);
+    const bidData = userBids.data ?? [];
+
+    if (bidData.length > 0) {
+      DisplayUserBiddingHistory(container, bidData);
+    } else
+      noDataMessage(
+        container,
+        "No bids to show",
+        "You have not placed a bid yet!",
+        "",
+      );
+  } catch (error) {
+    noDataMessage(container, "Something went wrong!", error, "error");
+  }
+}
+
+async function loadUserWins(container, name) {
+  try {
+    const userWins = await getAllWinsByProfile(name);
+    const winData = userWins.data ?? [];
+
+    if (winData.length > 0) {
+      DisplayUserWinHistory(container, winData);
+    } else
+      noDataMessage(
+        container,
+        "No wins to show",
+        "You have not one a bidding yet.",
+        "",
+      );
+  } catch (error) {
+    noDataMessage(container, "Something went wrong!", error, "error");
+  }
 }

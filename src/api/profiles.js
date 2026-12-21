@@ -23,9 +23,12 @@ export async function getAllListingsByProfile(name) {
   );
 }
 
-export async function getAllBidsByProfile(name, page = 1, limit = 10) {
+export async function getAllBidsByProfile(name) {
+  const params = new URLSearchParams({
+    _listings: "true",
+  });
   return await apiRequest(
-    `/auction/profiles/${encodeURIComponent(name)}/bids?limit=${limit}&page=${page}`,
+    `/auction/profiles/${encodeURIComponent(name)}/bids?${params}`,
   );
 }
 
