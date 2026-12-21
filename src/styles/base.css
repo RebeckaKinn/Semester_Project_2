@@ -212,6 +212,20 @@
     gap: var(--space4-16);
     padding: var(--space4-16);
   }
+
+  table {
+    width: 100%;
+  }
+  tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space5-24);
+    tr {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: var(--space3-12);
+    }
+  }
   /* MOBILE */
   @media (max-width: 766px) {
     header {

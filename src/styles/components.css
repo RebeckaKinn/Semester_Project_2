@@ -119,6 +119,9 @@
     align-items: center;
   }
 
+  .user-bids-grid {
+  }
+
   /*LISTENERS*/
 
   @media (max-width: 1200px) {
