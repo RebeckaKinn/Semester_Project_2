@@ -1,3 +1,6 @@
+import { formatDate } from "../../utils/formatDate.js";
+import { renderLink } from "../../components/buttons.js";
+
 export function DisplayUserWinHistory(container, wins = {}) {
   container.innerHTML = /*HTML*/ `testing`;
 }
