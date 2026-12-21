@@ -234,6 +234,9 @@
   .h-\(--space4-16\) {
     height: var(--space4-16);
   }
+  .h-\(--space5-24\) {
+    height: var(--space5-24);
+  }
   .h-\(--space6-32\) {
     height: var(--space6-32);
   }
@@ -293,6 +296,9 @@
   }
   .w-\(--space4-16\) {
     width: var(--space4-16);
+  }
+  .w-\(--space5-24\) {
+    width: var(--space5-24);
   }
   .w-fit {
     width: fit-content;
@@ -354,6 +360,12 @@
   .min-w-\[115px\] {
     min-width: 115px;
   }
+  .flex-shrink {
+    flex-shrink: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
   .border-collapse {
     border-collapse: collapse;
   }
@@ -365,6 +377,9 @@
   }
   .resize {
     resize: both;
+  }
+  .appearance-none {
+    appearance: none;
   }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));

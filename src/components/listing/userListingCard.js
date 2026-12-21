@@ -1,4 +1,5 @@
 import DefaultImage from "../../assets/default/default_img.jpg";
+import EditIcon from "/icons/Edit.svg";
 import { renderLink } from "../../components/buttons.js";
 import { formatDate } from "../../utils/formatDate.js";
 
@@ -9,7 +10,14 @@ export default function UserListingCard(listing = {}) {
     <article class="max-w-[370px] h-[440px]" data-listing-id="${id}">
       <div class="w-full h-[200px]">${displayItemCardImage(media[0])}</div>
       <div class="article-content">
-        <h4 class="line-clamp-1">${title}</h4>
+        <span class="flex justify-between gap-(--space1-4)">
+          <h4 class="line-clamp-1">${title}</h4>
+          <button 
+            aria-label="Edit Listing"
+            class="appearance-none border-0 rounded-none bg-transparent p-0 shadow-none min-w-0 shrink-0 w-(--space5-24)">
+            <img class="w-(--space5-24) h-(--space5-24)" src="${EditIcon}" alt="">
+          </button>
+        </span>
           <div class="text-(--color-medium-gray)">
             <small>Posted</small>
             <small>${formatDate(created)}</small>

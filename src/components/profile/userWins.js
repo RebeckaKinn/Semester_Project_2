@@ -21,7 +21,7 @@ function UserWinListingCard(listing) {
             <small>Your Bid</small>
             <p class="font-bold">${winnerBid.amount} credits</p>
             </div>
-            <div class="flex justify-between">
+            <div class="flex justify-between"> 
                 <small>Ended</small>
                 <small>${formatDate(endsAt)}</small>
             </div>
