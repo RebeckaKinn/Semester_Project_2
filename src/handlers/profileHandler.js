@@ -22,6 +22,8 @@ export function initProfileListings(mainContainer, name) {
 
   const CARD_LOADING_MAX = 10;
 
+  const { userName } = getCurrentLogInCredentials();
+  const auth = userName === name ? true : false;
   async function loadListings() {
     container.innerHTML = Array.from({ length: CARD_LOADING_MAX }, () =>
       LoadingCard(),
@@ -38,15 +40,13 @@ export function initProfileListings(mainContainer, name) {
         );
         return;
       }
-      renderListings(container, listingData);
+      renderListings(container, listingData, auth);
     } catch (error) {
       noDataMessage(container, "Something went wrong!", error, "error");
     }
   }
-  /*FOR TESTING. PUT BACK AFTER*/
-  // const { userName } = getCurrentLogInCredentials();
-  // const auth = userName === name ? true : false;
-  if (true) {
+
+  if (auth) {
     const listingsBtn = document.querySelector("#listings");
     const bidsBtn = document.querySelector("#bids");
     const winsBtn = document.querySelector("#wins");
@@ -76,9 +76,9 @@ export function initProfileListings(mainContainer, name) {
   loadListings();
 }
 
-function renderListings(container, listings = []) {
+function renderListings(container, listings = [], auth = false) {
   if (!container) return;
-  const listingMarkup = createUserListingList(listings);
+  const listingMarkup = createUserListingList(listings, auth);
   container.innerHTML = listingMarkup;
 }
 

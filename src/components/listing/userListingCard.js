@@ -3,7 +3,7 @@ import EditIcon from "/icons/Edit.svg";
 import { renderLink } from "../../components/buttons.js";
 import { formatDate } from "../../utils/formatDate.js";
 
-export default function UserListingCard(listing = {}) {
+export default function UserListingCard(listing = {}, auth = false) {
   const { id, title, description, media, created, endsAt, _count } = listing;
 
   return /*HTML*/ `
@@ -12,11 +12,17 @@ export default function UserListingCard(listing = {}) {
       <div class="article-content">
         <span class="flex justify-between gap-(--space1-4)">
           <h4 class="line-clamp-1">${title}</h4>
-          <button 
-            aria-label="Edit Listing"
-            class="appearance-none border-0 rounded-none bg-transparent p-0 shadow-none min-w-0 shrink-0 w-(--space5-24)">
-            <img class="w-(--space5-24) h-(--space5-24)" src="${EditIcon}" alt="">
-          </button>
+          ${
+            auth
+              ? /*HTML*/ `
+            <button 
+              aria-label="Edit Listing"
+              class="appearance-none border-0 rounded-none bg-transparent p-0 shadow-none min-w-0 shrink-0 w-(--space5-24)">
+              <img class="w-(--space5-24) h-(--space5-24)" src="${EditIcon}" alt="">
+            </button>
+            `
+              : ""
+          }
         </span>
           <div class="text-(--color-medium-gray)">
             <small>Posted</small>

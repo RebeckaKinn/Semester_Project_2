@@ -7,6 +7,6 @@ export function createListingList(listing = []) {
   return listing.map((item) => ListingCard(item, auth)).join("");
 }
 
-export function createUserListingList(listing = []) {
-  return listing.map((item) => UserListingCard(item)).join("");
+export function createUserListingList(listing = [], auth = false) {
+  return listing.map((item) => UserListingCard(item, auth)).join("");
 }

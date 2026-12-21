@@ -23,28 +23,19 @@ export default async function ProfilePage(match) {
         </div>
         ${profileHeaderInformation(profile, auth)}
       </div>
-
-        <section class="bg-(--color-white)">
-          ${renderProfileMenu()}
-        </section>
-
+        ${
+          auth
+            ? /*HTML*/ `
+            <section class="bg-(--color-white)">
+              ${renderProfileMenu()}
+            </section>
+        `
+            : ""
+        }
       <section class="bg-(--color-white)" id="profile-menu-display" data-profile-name="${name}"></section>
     </section>
   `;
 }
-/*
- FOR TESTING - PUT THIS IN AFTERWARDS
- ${
-        auth
-          ? `
-        <section class="bg-(--color-white)">
-          ${renderProfileMenu()}
-        </section>
-        `
-          : ""
-      }
- 
-*/
 
 function profileHeaderInformation(profile, auth = false) {
   const { avatar, name, bio, email, credits } = profile;
