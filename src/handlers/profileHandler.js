@@ -109,14 +109,14 @@ async function loadUserWins(container, name) {
   try {
     const userWins = await getAllWinsByProfile(name);
     const winData = userWins.data ?? [];
-
+    console.log(winData);
     if (winData.length > 0) {
       DisplayUserWinHistory(container, winData);
     } else
       noDataMessage(
         container,
         "No wins to show",
-        "You have not one a bidding yet.",
+        "You have not won a bidding yet.",
         "",
       );
   } catch (error) {

@@ -33,5 +33,10 @@ export async function getAllBidsByProfile(name) {
 }
 
 export async function getAllWinsByProfile(name) {
-  return await apiRequest(`/auction/profiles/${encodeURIComponent(name)}/wins`);
+  const params = new URLSearchParams({
+    _bids: "true",
+  });
+  return await apiRequest(
+    `/auction/profiles/${encodeURIComponent(name)}/wins?${params}`,
+  );
 }

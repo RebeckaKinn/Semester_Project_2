@@ -1,59 +1,33 @@
 import { formatDate } from "../../utils/formatDate.js";
 import { renderLink } from "../../components/buttons.js";
+import { displayItemCardImage } from "../../components/listing/userListingCard.js";
+import { findHighestBidder } from "../../components/listing/listingCard.js";
 
-export function DisplayUserWinHistory(container, wins = {}) {
-  container.innerHTML = /*HTML*/ `testing`;
+export function DisplayUserWinHistory(container, wins = []) {
+  container.innerHTML = wins.map((item) => UserWinListingCard(item)).join("");
 }
 
-/*
-{
-  "data": [
-    {
-      "id": "string",
-      "title": "string",
-      "description": "string",
-      "media": [
-        {
-          "url": "https://url.com/image.jpg",
-          "alt": "string"
-        }
-      ],
-      "tags": ["string"],
-      "created": "2020-01-01T00:00:00.000Z",
-      "updated": "2020-01-01T00:00:00.000Z",
-      "endsAt": "2020-01-01T00:00:00.000Z",
-      "_count": {
-        "bids": 0
-      }
-    },
-    {
-      "id": "string",
-      "title": "string",
-      "description": "string",
-      "media": [
-        {
-          "url": "https://url.com/image.jpg",
-          "alt": "string"
-        }
-      ],
-      "tags": ["string"],
-      "created": "2020-01-01T00:00:00.000Z",
-      "updated": "2020-01-01T00:00:00.000Z",
-      "endsAt": "2020-01-01T00:00:00.000Z",
-      "_count": {
-        "bids": 0
-      }
-    }
-    // ...
-  ],
-  "meta": {
-    "isFirstPage": true,
-    "isLastPage": true,
-    "currentPage": 1,
-    "previousPage": null,
-    "nextPage": null,
-    "pageCount": 1,
-    "totalCount": 2
-  }
+function UserWinListingCard(listing) {
+  const { id, title, description, media, endsAt, bids } = listing;
+  const winnerBid = findHighestBidder(bids);
+
+  return /*HTML*/ `
+    <article class="max-w-[370px] h-[440px]" data-listing-id="${id}">
+      <div class="w-full h-[200px]">${displayItemCardImage(media[0])}</div>
+        <div class="article-content">  
+            <h4 class="line-clamp-1">${title}</h4>
+            <p class="line-clamp-2 min-h-[50px]">${description}</p>
+            <div class="flex justify-between">
+            <small>Your Bid</small>
+            <p class="font-bold">${winnerBid.amount} credits</p>
+            </div>
+            <div class="flex justify-between">
+                <small>Ended</small>
+                <small>${formatDate(endsAt)}</small>
+            </div>
+            ${renderLink("Show Preview", `#/auctions/listings/${encodeURIComponent(id)}`)}
+        </div>
+      </div>
+    </article>
+    `;
 }
-*/

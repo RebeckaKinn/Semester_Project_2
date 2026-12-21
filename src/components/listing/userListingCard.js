@@ -6,7 +6,7 @@ export default function UserListingCard(listing = {}) {
   const { id, title, description, media, created, endsAt, _count } = listing;
 
   return /*HTML*/ `
-    <article class="max-w-[400px] h-[440px]" data-listing-id="${id}">
+    <article class="max-w-[370px] h-[440px]" data-listing-id="${id}">
       <div class="w-full h-[200px]">${displayItemCardImage(media[0])}</div>
       <div class="article-content">
         <h4 class="line-clamp-1">${title}</h4>
@@ -14,7 +14,7 @@ export default function UserListingCard(listing = {}) {
             <small>Posted</small>
             <small>${formatDate(created)}</small>
         </div>
-        <p class="line-clamp-2 min-h-[72px]">${description}</p>
+        <p class="line-clamp-2 min-h-[50px]">${description}</p>
         <div class="flex justify-between">
           <small>Bids</small>
           <p class="font-bold">${_count.bids}</p>
