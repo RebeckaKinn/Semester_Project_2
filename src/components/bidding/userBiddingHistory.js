@@ -5,7 +5,7 @@ export function DisplayUserBiddingHistory(container, bids = []) {
   const userBid = bids.map((item) => renderSingleBidding(item)).join("");
   container.innerHTML = /*HTML*/ `
     <table>
-        <tr class="text-left">
+        <tr class="text-left max-[775px]:hidden">
             <th>Time and Date</th>
             <th>Bid Amount</th>
             <th>Listing Title</th>
@@ -25,9 +25,18 @@ function renderSingleBidding(bid) {
   } = bid;
   return /*HTML*/ `
     <tr id="${id}">
-        <td>${formatDate(created)}</td>
-        <td class="font-bold">${amount} credits</td>
-        <td>${listingTitle}</td>
+        <td>
+            <small class="text-(--color-medium-gray) min-[776px]:hidden">Time and Date</small>
+            ${formatDate(created)}
+        </td>
+        <td>
+            <small class="text-(--color-medium-gray) min-[776px]:hidden">Bid Amount</small>
+            <span class="font-bold">${amount} credits</span>
+        </td>
+        <td>
+            <small class="text-(--color-medium-gray) min-[776px]:hidden">Listing Title</small>
+            ${listingTitle}
+        </td>
         <td class="text-right">${renderLink("View Listing", `#/auctions/listings/${encodeURIComponent(listingId)}`)}</td>
     </tr>
     `;

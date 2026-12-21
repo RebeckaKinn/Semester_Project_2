@@ -227,6 +227,29 @@
     }
   }
   /* MOBILE */
+  @media (max-width: 775px) {
+    tbody {
+      gap: var(--space4-16);
+      align-items: center;
+      tr {
+        max-width: 408px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space3-12);
+        padding: var(--space4-16);
+        td {
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+        }
+        td:last-child {
+          justify-content: flex-end;
+        }
+      }
+    }
+  }
+
   @media (max-width: 766px) {
     header {
       padding: var(--space2-8) var(--space3-12);
