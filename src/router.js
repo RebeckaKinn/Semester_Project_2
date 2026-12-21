@@ -3,12 +3,14 @@ import LoginPage from "./pages/login.js";
 import RegisterPage from "./pages/register.js";
 import ListingPage from "./pages/listing.js";
 import ProfilePage from "./pages/profile.js";
+import CreateListingPage from "./pages/createListing.js";
 import { isAuthenticated } from "./api/auth.js";
 
 const routes = [
   { pattern: /^\/$/, render: HomePage, public: true },
   { pattern: /^\/login$/, render: LoginPage, public: true },
   { pattern: /^\/register$/, render: RegisterPage, public: true },
+  { pattern: /^\/create$/, render: CreateListingPage, public: false },
   {
     pattern: /^\/auctions\/listings\/([^/]+)$/,
     render: ListingPage,

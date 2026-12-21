@@ -9,6 +9,8 @@ import { getCurrentLogInCredentials } from "../api/auth.js";
 import { renderProfileMenu } from "../components/profile/header.js";
 import { secondaryButton } from "../components/buttons.js";
 
+import { EditProfilePopUp } from "../components/profile/editProfile.js";
+
 export default async function ProfilePage(match) {
   const name = decodeURIComponent(match[1]);
   const { data: profile } = await getProfileByName(name);

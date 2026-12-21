@@ -1,5 +1,6 @@
 import { renderInputField } from "../forms/fields.js";
 import { altButton, renderButton } from "../buttons.js";
+import { confirmationPopUp } from "../../components/confirmationPopUp.js";
 
 export function renderBiddingForm(listingId = "") {
   return /*HTML*/ `
@@ -17,4 +18,12 @@ export function renderBiddingFormForSingleListing(listingId = "") {
         ${renderButton("Place Bid", "", "max-w-full", "enter-bid-button")}
     </div>
     `;
+}
+
+export function DisplayBidMessage() {
+  return confirmationPopUp(
+    "Bid added",
+    "You successfully placed a bid on this listing. View all your bids on your profile.",
+    "",
+  );
 }

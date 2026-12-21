@@ -6,6 +6,7 @@ export function renderInputField(
   placeholder,
   action = "",
   autocomplete = "off",
+  value = "",
 ) {
   const labelAction = {
     required: {
@@ -27,6 +28,7 @@ export function renderInputField(
         name="${name}"
         autocomplete="${autocomplete}"
         placeholder="${placeholder}"
+        value="${value}"
       />
     </div>
   `;
@@ -40,6 +42,39 @@ export function checkboxSlider() {
         <div class="circle"></div>
       </label>
       <small class="text-(--color-medium-gray)">Show active listings only</small>
+    </div>
+  `;
+}
+
+export function renderTextArea(
+  label,
+  id,
+  name,
+  placeholder,
+  action = "",
+  value = "",
+) {
+  const labelAction = {
+    required: {
+      className: "text-(--color-error)",
+      text: "*",
+    },
+    optional: {
+      className: "text-(--color-success) text-(length:--fontsize-caption)",
+      text: "optional",
+    },
+  }[action];
+
+  return /*HTML*/ `
+    <div class="w-full flex flex-col gap-(5px)">
+      <label for="${id}">${label} ${labelAction ? `<span class="${labelAction.className}">${labelAction.text}</span>` : ""}</label>
+      <textarea
+      class="min-h-[90px]"
+        id="${id}"
+        name="${name}"
+        value="${value}"
+        placeholder="${placeholder}"
+      ></textarea>
     </div>
   `;
 }
