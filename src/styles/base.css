@@ -238,6 +238,8 @@
         flex-direction: column;
         gap: var(--space3-12);
         padding: var(--space4-16);
+        border-radius: var(--space3-12);
+        box-shadow: var(--shadow-card);
         td {
           width: 100%;
           display: flex;
