@@ -615,6 +615,9 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
+  .text-\(--color--medium--gray\) {
+    color: var(--color--medium--gray);
+  }
   .text-\(--color-background\) {
     color: var(--color-background);
   }

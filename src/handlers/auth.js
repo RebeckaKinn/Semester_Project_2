@@ -1,4 +1,9 @@
-import { login, logout, register } from "../api/auth.js";
+import {
+  login,
+  logout,
+  register,
+  getCurrentLogInCredentials,
+} from "../api/auth.js";
 import { feedbackMessageBox } from "../components/confirmationPopUp.js";
 
 export function LoginListener() {
@@ -73,4 +78,9 @@ export function LogoutListener() {
     logout();
     window.location.hash = "#/login";
   });
+}
+
+export function checkIfOwner(name = "") {
+  const { userName } = getCurrentLogInCredentials();
+  return Boolean(userName === name);
 }

@@ -8,6 +8,7 @@ import {
   findHighestBidder,
 } from "../components/listing/listingCard.js";
 import { isAuthenticated } from "../api/auth.js";
+import { checkIfOwner } from "../handlers/auth.js";
 
 export default async function ListingPage(match) {
   const id = match[1];
@@ -24,6 +25,7 @@ export default async function ListingPage(match) {
     bids,
     _count,
   } = listing;
+
   const highestBid = findHighestBidder(bids);
   return /*HTML*/ `
     <section>
@@ -54,7 +56,7 @@ export default async function ListingPage(match) {
             <div class="flex flex-col gap-(--space5-24) max-[800px]:gap-(--space4-16)">${displayBiddingHistory(bids)}</div>
           </section>
           ${
-            isAuthenticated()
+            isAuthenticated() && !checkIfOwner(seller.name)
               ? /*HTML*/ `
             <section class="bg-(--color-white) gap-(--space5-24)">
               <h2>Place Bid</h2>
@@ -92,6 +94,11 @@ function displayListingInfo(name, bids, credits, deadline) {
 }
 
 function displayBiddingHistory(bids) {
+  if (bids.length === 0) {
+    return /*HTML*/ `
+      <small class="italic text-(--color-medium-gray)">No bids to show yet.</small>
+    `;
+  }
   return bids.map((item) => renderSingleBidHistory(item)).join("");
 }
 
