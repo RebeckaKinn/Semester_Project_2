@@ -1,8 +1,4 @@
-import {
-  secondaryButton,
-  createButton,
-  renderHyperLinkNav,
-} from "../buttons.js";
+import { secondaryButton, createLink, renderHyperLinkNav } from "../buttons.js";
 
 export function renderProfileMenu() {
   const currentPath =
@@ -16,7 +12,7 @@ export function renderProfileMenu() {
         ${renderProfileMenuButton("My Wins", "wins")}
       </div>
       <div class="flex gap-(--space5-24) max-[767px]:justify-between max-[767px]:gap-(--space1-4)">
-        ${createButton("Create Listing", "", "create-listing")}
+        ${createLink("Create Listing", "#/createListing")}
         ${secondaryButton("Log Out", "", "logout-button")}
       </div>
     </div>
