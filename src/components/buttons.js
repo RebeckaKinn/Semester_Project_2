@@ -13,11 +13,11 @@ export function renderButton(label, onClick, className = "", id = "") {
   `;
 }
 
-export function altButton(label, onClick, id = "") {
+export function altButton(label, onClick, id = "", className = "") {
   return renderButton(
     label,
     onClick,
-    "min-w-[46px] p-(--space3-12) w-max h-full",
+    `min-w-[46px] p-(--space3-12) w-max h-full ${className}`,
     id,
   );
 }
@@ -44,11 +44,11 @@ export function createButton(label, onClick, id = "") {
   );
 }
 
-export function outlineButton(label, onClick, id = "") {
+export function outlineButton(label, onClick, id = "", className = "") {
   return renderButton(
     label,
     onClick,
-    "bg-[transparent] [border:var(--border-neutral)] text-(--color-dark-gray)",
+    `bg-[transparent] [border:var(--border-neutral)] text-(--color-dark-gray) ${className}`,
     id,
   );
 }

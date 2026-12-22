@@ -13,8 +13,8 @@ export function EditProfilePopUp(user = {}) {
   return /*HTML*/ `
               <form id="edit-profile-form" autocomplete="off">
                   <h2>Edit Profile</h2>
-                  ${renderInputField("Avatar URL", "updatedAvatarUrl", "avatar", "text", "https://example.com/test.jpeg", "", "off", avatarUrl)}
-                  ${renderInputField("Banner URL", "updatedBannerUrl", "banner", "text", "https://example.com/test.jpeg", "", "off", bannerUrl)}
+                  ${renderInputField("Avatar URL", "updatedAvatarUrl", "avatar", "url", "https://example.com/test.jpeg", "", "off", avatarUrl)}
+                  ${renderInputField("Banner URL", "updatedBannerUrl", "banner", "url", "https://example.com/test.jpeg", "", "off", bannerUrl)}
                   ${renderTextArea("Bio", "updatedBio", "bio", "Write something about yourself!", "", bio)}
                   <div class="flex gap-(--space5-24) w-full justify-end">
                     ${outlineButton("Cancle", "", "close-modal-btn")}

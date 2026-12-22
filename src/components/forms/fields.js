@@ -17,6 +17,14 @@ export function renderInputField(
       className: "text-(--color-success) text-(length:--fontsize-caption)",
       text: "optional",
     },
+    tags: {
+      className: "text-(--color-medium-gray) text-(length:--fontsize-caption)",
+      text: "(comma separated)",
+    },
+    img: {
+      className: "text-(--color-medium-gray) text-(length:--fontsize-caption)",
+      text: "(one URL at a time)",
+    },
   }[action];
 
   return /*HTML*/ `

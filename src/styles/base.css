@@ -134,6 +134,8 @@
   input[type="password"],
   input[type="email"],
   input[type="number"],
+  input[type="datetime-local"],
+  input[type="url"],
   textarea {
     color: var(--color-text);
     font-size: var(--fontsize-body);
