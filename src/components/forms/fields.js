@@ -28,7 +28,7 @@ export function renderInputField(
   }[action];
 
   return /*HTML*/ `
-    <div class="w-full flex flex-col gap-(5px)">
+    <div class="w-full flex flex-col gap-[5px]">
       <label for="${id}">${label} ${labelAction ? `<span class="${labelAction.className}">${labelAction.text}</span>` : ""}</label>
       <input
         type="${type}"
@@ -74,7 +74,7 @@ export function renderTextArea(
   }[action];
 
   return /*HTML*/ `
-    <div class="w-full flex flex-col gap-(5px)">
+    <div class="w-full flex flex-col gap-[5px]">
       <label for="${id}">${label} ${labelAction ? `<span class="${labelAction.className}">${labelAction.text}</span>` : ""}</label>
       <textarea
       class="min-h-[90px]"

@@ -171,6 +171,9 @@
   }
 }
 @layer utilities {
+  .visible {
+    visibility: visible;
+  }
   .container {
     width: 100%;
     @media (width >= 40rem) {
@@ -194,6 +197,9 @@
   }
   .-mb-6 {
     margin-bottom: calc(var(--spacing) * -6);
+  }
+  .mb-\(--space1-4\) {
+    margin-bottom: var(--space1-4);
   }
   .mb-2 {
     margin-bottom: calc(var(--spacing) * 2);
@@ -221,6 +227,9 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
+  }
+  .block {
+    display: block;
   }
   .flex {
     display: flex;
@@ -441,11 +450,19 @@
   .gap-\(--space7-48\) {
     gap: var(--space7-48);
   }
+  .gap-\[5px\] {
+    gap: 5px;
+  }
   .place-self-start {
     place-self: start;
   }
   .self-center {
     align-self: center;
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .overflow-hidden {
     overflow: hidden;
@@ -544,11 +561,17 @@
   .px-\(--lineheight-button\) {
     padding-inline: var(--lineheight-button);
   }
+  .px-\(--space1-4\) {
+    padding-inline: var(--space1-4);
+  }
   .px-\(--space2-8\) {
     padding-inline: var(--space2-8);
   }
   .py-\(--space1-4\) {
     padding-block: var(--space1-4);
+  }
+  .py-\(--space2-8\) {
+    padding-block: var(--space2-8);
   }
   .text-center {
     text-align: center;

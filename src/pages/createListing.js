@@ -10,7 +10,7 @@ import {
 
 export default function CreateListingPage() {
   return /*HTML*/ `
-    <form action="/profile" method="post" id="newListing-form" autocomplete="off" class="mb-2">
+    <form method="post" id="newListing-form" autocomplete="off" class="mb-2">
         <h2>Create New Listing</h2>
           ${renderInputField("Title", "new_title", "title", "text", "", "required")}
           ${renderTextArea("Description", "new_desc", "desc", "")}

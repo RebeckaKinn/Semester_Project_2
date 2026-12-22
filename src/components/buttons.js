@@ -5,6 +5,7 @@ import BackArrow from "/icons/Back_arrow.svg";
 export function renderButton(label, onClick, className = "", id = "") {
   return /*HTML*/ `
     <button
+      type="button"
       id="${id}"
       class="${className}"
       onclick="${onClick}">
