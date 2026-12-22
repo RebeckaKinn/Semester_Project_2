@@ -32,8 +32,8 @@ export function secondaryButton(label, onClick, id = "") {
   );
 }
 
-export function destructiveButton(label, onClick, id = "") {
-  return renderButton(label, onClick, "bg-(--color-error)", id);
+export function destructiveButton(label, onClick, id = "", className = "") {
+  return renderButton(label, onClick, `bg-(--color-error) ${className}`, id);
 }
 
 export function createButton(label, onClick, id = "") {

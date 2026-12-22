@@ -1,7 +1,10 @@
 import { updateProfile } from "../api/profiles.js";
-import { updateListings } from "../api/listings.js";
-import { closeModal } from "../components/modal.js";
-import { feedbackMessageBox } from "../components/confirmationPopUp.js";
+import { updateListings, deleteListings } from "../api/listings.js";
+import { closeModal, openModal } from "../components/modal.js";
+import {
+  feedbackMessageBox,
+  confirmationModal,
+} from "../components/confirmationPopUp.js";
 import { getCurrentLogInCredentials } from "../api/auth.js";
 import { generateUrlList } from "../components/listing/newListing.js";
 import { checkFutureDate, checkURLFormat } from "../utils/checkFormat.js";
@@ -49,6 +52,37 @@ export function editListingListener(listing) {
   const addUrlBtn = document.querySelector("#add_listing_image_url");
   const urlListContainer = document.querySelector("#url_list");
   const endsAtInput = form.querySelector("#new_datetime");
+  const deleteButton = document.getElementById(`delete-${id}`);
+
+  deleteButton.addEventListener("click", () => {
+    const confirmationOverlay = openModal(
+      confirmationModal(
+        "Delete Listing",
+        "Are you sure you want to delete this LIsting? This action cannot be changed later.",
+      ),
+      { stack: true },
+    );
+    const confirmDeleteButton = confirmationOverlay.querySelector(
+      "#confirm-delete-listing",
+    );
+
+    confirmDeleteButton.addEventListener("click", async () => {
+      confirmDeleteButton.disabled = true;
+      try {
+        await deleteListings(id);
+        closeModal(confirmationOverlay);
+        closeModal();
+        window.location.reload();
+      } catch (error) {
+        closeModal(confirmationOverlay);
+        feedback.innerHTML = feedbackMessageBox(
+          "Could not delete listing.",
+          error.message,
+          "error",
+        );
+      }
+    });
+  });
 
   endsAtInput.addEventListener("input", () => {
     endsAtInput.setCustomValidity("");

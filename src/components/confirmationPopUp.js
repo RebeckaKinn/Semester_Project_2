@@ -16,13 +16,13 @@ export function feedbackMessageBox(title, message, type = "none") {
     `;
 }
 
-export function confirmationModal(title, message, onCancel, onDelete) {
+export function confirmationModal(title, message) {
   return /*HTML*/ `
         <div class="flex flex-col gap-(--space2-8) p-(--space2-8) max-w-[270px] bg-(--color-white) rounded-(--space2-8)">
             ${feedbackMessageBox(title, message, "modal")}
             <div class="flex justify-between w-full">
-                ${outlineButton("Cancel", onCancel)}
-                ${destructiveButton("Delete", onDelete)}
+                ${outlineButton("Cancel", "", "close-modal-btn")}
+                ${destructiveButton("Delete", "", "confirm-delete-listing")}
             </div>
         </div>
     `;

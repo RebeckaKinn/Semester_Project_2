@@ -14,7 +14,7 @@ import { formatDateTimeLocal } from "../../utils/formatDate.js";
 import { editListingListener } from "../../handlers/editListener.js";
 
 export function EditListing(listing) {
-  const { id, title, description, tags, media, endsAt } = listing;
+  const { id, title, description, tags, endsAt } = listing;
   return /*HTML*/ `
         <form method="post" id="editListing-form" data-listing-id="${id}" autocomplete="off" class="mb-2">
             <h2>Edit Listing</h2>
@@ -31,7 +31,7 @@ export function EditListing(listing) {
               <small class="text-(--color-error) place-self-start">* required</small>
               <button type="submit" class="max-w-full w-full">Save changes</button>
                ${outlineButton("Cancle", "", "close-modal-btn", "max-w-full w-full")}
-               ${destructiveButton("Delete Listing", "", `delete-${id}`)}
+               ${destructiveButton("Delete Listing", "", `delete-${id}`, "place-self-start")}
               <span id="editListing-feedback"></span>
         </form>
       `;

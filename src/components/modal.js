@@ -1,8 +1,9 @@
-let currentModal = null;
+let modalStack = [];
 
-export function openModal(content) {
-  if (currentModal) {
-    currentModal.remove();
+export function openModal(content, { stack = false } = {}) {
+  if (!stack) {
+    modalStack.forEach((modal) => modal.remove());
+    modalStack = [];
   }
 
   const modal = document.createElement("div");
@@ -11,19 +12,25 @@ export function openModal(content) {
 
   document.body.classList.add("modal-open");
   document.body.appendChild(modal);
-  currentModal = modal;
+  modalStack.push(modal);
 
   modal.addEventListener("click", (e) => {
     if (e.target === modal || e.target.closest("#close-modal-btn")) {
-      closeModal();
+      closeModal(modal);
     }
   });
+
+  return modal;
 }
 
-export function closeModal() {
-  if (currentModal) {
-    currentModal.remove();
-    currentModal = null;
+export function closeModal(modal = modalStack[modalStack.length - 1]) {
+  const modalIndex = modalStack.indexOf(modal);
+  if (modalIndex !== -1) {
+    modal.remove();
+    modalStack.splice(modalIndex, 1);
+  }
+
+  if (modalStack.length === 0) {
     document.body.classList.remove("modal-open");
   }
 }
