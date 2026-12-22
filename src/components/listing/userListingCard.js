@@ -18,7 +18,7 @@ export default function UserListingCard(listing = {}, auth = false) {
             <button 
               type="button"
               aria-label="Edit Listing"
-              data-edit-id="${id}"
+                data-edit-listing-id="${id}"
               class="appearance-none border-0 rounded-none bg-transparent p-0 shadow-none min-w-0 shrink-0 w-(--space5-24)">
               <img class="w-(--space5-24) h-(--space5-24)" src="${EditIcon}" alt="">
             </button>

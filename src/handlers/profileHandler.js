@@ -14,6 +14,7 @@ import { DisplayUserWinHistory } from "../components/profile/userWins.js";
 import { EditProfilePopUp } from "../components/profile/editProfile.js";
 import { openModal } from "../components/modal.js";
 import { editProfileListener } from "./editListener.js";
+import { initEditListing } from "../components/listing/editListing.js";
 
 export function setupProfileListings(name) {
   const container = document.querySelector("#profile-menu-display");
@@ -26,6 +27,7 @@ export function initProfileListings(mainContainer, name) {
   mainContainer.replaceChildren(container);
 
   const CARD_LOADING_MAX = 10;
+  let currentListings = [];
 
   const { userName } = getCurrentLogInCredentials();
   const auth = userName === name ? true : false;
@@ -36,6 +38,7 @@ export function initProfileListings(mainContainer, name) {
     try {
       const listings = await getAllListingsByProfile(name);
       const listingData = listings.data ?? [];
+      currentListings = listingData;
       if (listingData.length === 0) {
         noDataMessage(
           container,
@@ -52,6 +55,16 @@ export function initProfileListings(mainContainer, name) {
   }
 
   if (auth) {
+    container.addEventListener("click", (event) => {
+      const editButton = event.target.closest("[data-edit-listing-id]");
+      if (!editButton) return;
+
+      const listing = currentListings.find(
+        (item) => item.id === editButton.dataset.editListingId,
+      );
+      if (listing) initEditListing(listing);
+    });
+
     const listingsBtn = document.querySelector("#listings");
     const bidsBtn = document.querySelector("#bids");
     const winsBtn = document.querySelector("#wins");
